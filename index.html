@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Battery Maintenance Kenya | Field Battery Tracker</title>
+<meta name="description" content="Battery maintenance reporting and tracking for Kenya. Sign in to submit and review field battery maintenance reports.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Battery Maintenance Kenya">
+<meta property="og:description" content="Battery maintenance reporting and tracking for Kenya. Sign in to submit and review field reports.">
+<style>
+:root{--bg:#f2f6f7;--card:#fff;--ink:#14262b;--mut:#5d7176;--line:#dbe5e7;--pri:#0f766e;--pri2:#14b8a6;--soft:#e6f5f3;--warn:#b45309;--bad:#b91c1c;--ok:#15803d;--shadow:0 2px 14px rgba(15,60,70,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1719;--card:#152427;--ink:#e6f1f2;--mut:#93a9ad;--line:#26393d;--pri:#2dd4bf;--pri2:#14b8a6;--soft:#12332f;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1719;--card:#152427;--ink:#e6f1f2;--mut:#93a9ad;--line:#26393d;--pri:#2dd4bf;--pri2:#14b8a6;--soft:#12332f;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#0f766e,#0e4f5c);color:#fff;padding:28px 18px 64px}
+.wrap{max-width:820px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2}
+.hero p{margin:0 0 12px;opacity:.92}
+.chip-h{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:.85rem;margin-right:6px}
+.tabs{display:flex;gap:6px;max-width:820px;margin:-44px auto 14px;padding:0 12px}
+.tab{flex:1;border:0;background:var(--card);color:var(--mut);padding:12px 6px;border-radius:12px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.tab.on{background:var(--pri);color:#fff}
+main{max-width:820px;margin:0 auto;padding:0 12px 40px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.card .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--pri);font-size:.8rem;margin-right:8px}
+.req{color:var(--bad)}.hint{color:var(--mut);font-size:.88rem;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:.93rem;transition:.12s}
+.opt input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--pri2);outline-offset:2px}
+.stack{display:grid;gap:8px}.stack .opt span{border-radius:12px}
+input[type=text],input[type=password],input[type=time],input[type=date],textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--pri2);border-color:transparent}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.map{border-left:4px solid var(--warn)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop:hover,.drop.over{border-color:var(--pri);background:var(--soft)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.f{background:var(--soft);border-radius:10px;padding:6px 10px;font-size:.84rem;display:flex;gap:6px;align-items:center}
+.f button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:1rem}
+.btn{width:100%;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:15px;border-radius:14px;font:700 1.05rem inherit;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.6}.btn.s{width:auto;padding:9px 16px;font-size:.9rem;background:var(--soft);color:var(--pri)}
+.msg{padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:.92rem}
+.msg.ok{background:#dcfce7;color:#14532d}.msg.err{background:#fee2e2;color:#7f1d1d}.msg.inf{background:var(--soft);color:var(--ink)}
+.bar-row{display:grid;grid-template-columns:minmax(90px,38%) 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--pri)}.stat small{color:var(--mut)}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tools input{flex:1;min-width:150px}
+.rep{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.rep h3{margin:0 0 4px;font-size:1rem}.meta{color:var(--mut);font-size:.84rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--soft);color:var(--pri);margin:4px 4px 4px 0}
+.badge.w{background:#fef3c7;color:#92400e}
+.lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:8px}
+.rep img{max-height:90px;border-radius:8px;margin:6px 6px 0 0}
+.rep a{color:var(--pri)}
+.td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.td:last-child{border:0}.pill{padding:3px 12px;border-radius:99px;font-size:.8rem;font-weight:700;white-space:nowrap}.pill.d{background:#dcfce7;color:#14532d}.pill.p{background:#fef3c7;color:#92400e}.pill.o{background:#fee2e2;color:#7f1d1d}
+.hidden{display:none}
+select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+body:not(.isadmin) .adm{display:none!important}
+.loginwrap{max-width:420px;margin:-44px auto 0;padding:0 12px}
+.td{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:1.6rem;color:var(--pri);line-height:1.15}.kpi small{color:var(--mut)}.kpi.w b{color:var(--warn)}
+.row2{display:flex;gap:8px;align-items:center}.row2 input{flex:1}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<h1>Field Battery Maintenance Tracker</h1>
+<p>Hi, kindly use this tracker form to submit your report on each battery worked on. Kindly submit this report by 5 pm latest.</p>
+<span class="chip-h">⏰ Due by 5 pm daily</span><span class="chip-h">📱 Works on phone &amp; laptop</span><button class="chip-h hidden" id="logout" style="border:0;color:#fff;cursor:pointer;font:inherit;font-size:.85rem">🚪 Sign out · <span id="who"></span></button>
+</div></div>
+
+<div id="login" class="hidden"><div class="loginwrap"><div class="card">
+<div class="opts" style="margin-bottom:14px"><label class="opt"><input type="radio" name="lm" value="in" checked><span>Sign in</span></label><label class="opt"><input type="radio" name="lm" value="up"><span>Request access</span></label></div>
+<div id="lmIn"><h2>Sign in</h2><p class="hint">Use the email and password for this tracker.</p>
+<input type="text" id="lEmail" inputmode="email" autocomplete="username" placeholder="Email" style="margin-bottom:10px"><input type="password" id="lPw" autocomplete="current-password" placeholder="Password" style="margin-bottom:12px"><button class="btn" id="loginBtn">Sign in</button></div>
+<div id="lmUp" class="hidden"><h2>Request access</h2><p class="hint">Choose your own password. The admin gets an email and approves your request.</p>
+<input type="text" id="sName" autocomplete="name" placeholder="Full name (as on the technician list)" style="margin-bottom:10px"><input type="text" id="sEmail" inputmode="email" autocomplete="email" placeholder="Email" style="margin-bottom:10px">
+<input type="password" id="sPw" autocomplete="new-password" placeholder="Password (min 6 characters)" style="margin-bottom:10px"><input type="password" id="sPw2" autocomplete="new-password" placeholder="Repeat password" style="margin-bottom:12px"><button class="btn" id="signupBtn">Send request</button></div>
+<div id="loginMsg" class="msg err hidden" style="margin:12px 0 0"></div></div></div></div>
+
+<div id="app" class="hidden">
+<div class="tabs" role="tablist">
+<button class="tab on" data-t="form">New report</button>
+<button class="tab" data-t="list">Reports <span id="cnt"></span></button>
+<button class="tab" data-t="ov">Overview</button>
+<button class="tab adm" data-t="opt">Options</button>
+</div>
+
+<main>
+<div id="notice"></div>
+
+<section id="p-form">
+<div id="result"></div>
+<div class="card"><h2><span class="n">1</span>Technician name <span class="req">*</span></h2><div class="opts" id="tech"></div>
+<input type="text" id="techOther" class="hidden" placeholder="Type technician name" style="margin-top:10px"></div>
+
+<div class="card"><h2><span class="n">2</span>Region <span class="req">*</span></h2><div class="opts" id="region"></div></div>
+
+<div class="card"><div class="grid">
+<div><h2><span class="n">3</span>Station <span class="req">*</span></h2><input type="text" id="station" placeholder="e.g. Ksm w/h"></div>
+<div><h2><span class="n">4</span>BATTERY MANUFACTURER <span class="req">*</span></h2><input type="text" id="oem" placeholder="e.g. CBAK"></div>
+<div><h2><span class="n">5</span>BMS VERSION</h2><input type="text" id="bms" placeholder="Optional"></div>
+<div><h2>Battery ID / serial</h2><input type="text" id="bid" placeholder="Optional"></div>
+</div></div>
+
+<div class="card"><h2>⏱️ Time spent on the battery <span class="req">*</span></h2><p class="hint">When did you start and finish working on it?</p>
+<div class="grid"><div><p class="hint" style="margin:0 0 4px">Start time</p><div class="row2"><input type="time" id="tStart"><button class="btn s" type="button" data-now="tStart">Now</button></div></div>
+<div><p class="hint" style="margin:0 0 4px">End time</p><div class="row2"><input type="time" id="tEnd"><button class="btn s" type="button" data-now="tEnd">Now</button></div></div></div>
+<div class="msg inf" id="dur" style="margin:12px 0 0">Time spent: pick start and end time</div></div>
+
+<div class="card"><h2><span class="n">6</span>Battery status <span class="req">*</span></h2><div class="stack" id="status"></div></div>
+
+<div class="card map hidden" id="hubCard"><h2>📦 Move to Hub <span class="req">*</span></h2><p class="hint">Why is this battery going to the hub? Tap all that apply.</p>
+<div class="opts" id="hubr"></div>
+<p class="hint" style="margin:14px 0 4px"><b>Destination location</b></p><select id="hubd"></select></div>
+
+<div class="card map"><h2>🛠️ Mapping issue</h2><p class="hint">Pick the mapping issue seen on this battery, or “None”.</p><div class="opts" id="mapping"></div></div>
+
+<div class="card"><h2>🔎 Issue type &amp; initial issue <span class="req">*</span></h2><p class="hint">Tap every issue found on the battery, then add details if needed.</p>
+<div class="opts" id="itypes"></div>
+<textarea id="issue" style="margin-top:10px" placeholder="Extra details, e.g. error shown on swap station, voltage reading…"></textarea></div>
+
+<div class="card"><h2>🔧 Action taken <span class="req">*</span></h2><p class="hint">What did you do to the battery? Tap all that apply, then add details.</p>
+<div class="opts" id="actions"></div>
+<textarea id="action" style="margin-top:10px" placeholder="Describe the work done, e.g. replaced faulty cell module, re-flashed BMS, cleaned terminals, remapped to correct station…"></textarea></div>
+
+<div class="card"><h2>🧑‍🔧 Technician description</h2><p class="hint">Optional. Add any extra notes in your own words.</p>
+<textarea id="tdesc" placeholder="Anything else about this battery or the work you did…"></textarea></div>
+
+<div class="card"><h2>📎 Upload work done</h2><p class="hint">Photos, screenshots, PDFs or documents (up to 10 MB each; photos are shrunk automatically).</p>
+<div class="drop" id="drop">Tap to choose files or drag them here</div>
+<input type="file" id="file" multiple accept="image/*,.pdf,.csv,.txt,.json" class="hidden">
+<div class="files" id="files"></div></div>
+
+<button class="btn" id="submit">Submit report</button>
+</section>
+
+<section id="p-list" class="hidden">
+<div class="tools"><input type="text" id="q" placeholder="Search station, technician, issue…"></div>
+<div class="tools"><label class="hint" style="margin:0">From <input type="date" id="dFrom"></label><label class="hint" style="margin:0">To <input type="date" id="dTo"></label></div>
+<div class="tools adm"><button class="btn s" id="csv">⬇ Export CSV</button><button class="btn s" id="xls">⬇ Export compiled Excel</button><button class="btn s" id="impBtn">⬆ Bulk upload (Excel)</button><button class="btn s" id="tplBtn">⬇ Excel template</button></div>
+<input type="file" id="imp" accept=".csv,.xlsx,.xls" class="hidden"><div id="impBox"></div>
+<div class="hint" id="shown"></div>
+<div id="reports"></div>
+</section>
+
+<section id="p-opt" class="hidden"><div id="optBox"></div></section>
+
+<section id="p-ov" class="hidden">
+<h2 style="margin:0 0 10px">📊 Summary</h2>
+<div class="opts" id="perChips" style="margin-bottom:12px"></div>
+<div class="kpis" id="kpis"></div>
+<div class="card"><h2>⚡ Needs attention</h2><div id="attn"></div></div>
+<div class="card"><h2>🔝 Top issues</h2><div id="topIssues"></div></div>
+<div class="card"><h2>📦 Top Move to Hub reasons</h2><div id="topHub"></div></div>
+<div class="card"><h2>👷 Technicians (reports · average time)</h2><div id="techSum"></div></div>
+<h2 style="margin:20px 0 10px">More detail</h2>
+<div class="stats"><div class="stat"><b id="sLive">0</b><small>New reports</small></div><div class="stat"><b>1,910</b><small>Previous responses</small></div><div class="stat"><b>33</b><small>Days run before</small></div></div>
+<div class="card"><h2>📅 Today’s submissions</h2><p class="hint" id="tdHint"></p><div id="today"></div></div>
+<div class="card"><h2>📦 Move to Hub by reason (new reports)</h2><div id="hubStat"></div></div>
+<div class="card"><h2>⏱ Average time per battery (minutes)</h2><div id="avgT"></div></div>
+<div class="card"><h2>New reports by status</h2><div id="liveStatus"></div></div>
+<div class="card"><h2>Previous tracker: by region</h2><div id="oReg"></div></div>
+<div class="card"><h2>Previous tracker: by battery status</h2><div id="oStat"></div></div>
+<p class="hint">The “previous tracker” figures are carried over from the original Microsoft Forms tracker (1,910 responses over 33 days).</p>
+</section>
+</main>
+</div>
+
+<script>
+let TECH=[];
+const LEG_R=["Coast","Nyanza-Kisumu","Central- Meru","Central- Kirinyaga","Nairobi"];
+let REGION=["Coast","Nyanza-Kisumu","Central- Meru","Central- Kirinyaga","Nairobi"];
+const LEG_S=["Repaired","Move to Hub","Incorrectly Mapped- Resolved","Incorrectly Mapped- Pending Escalation","Faulty-Untagged - Resolved","Not Physically Available at the Station"];
+let STATUS=["Repaired","Move to Hub","Incorrectly Mapped- Resolved","Incorrectly Mapped- Pending Escalation","Faulty-Untagged - Resolved","Non faulty - Already resolved","Not Physically Available at the Station"];
+let MAPPING=["None","Error 149","Damaged status","Retired status","Not proceeding"];
+let ISSUES=["Low Range","Cut Off","SOC Drop","Low Power","Battery Not Powering Bike","Not Charging","Upgrade Failed","IMEI Not Found","CBACK Rework Pending","SOC Mismatch","Faulty Charging Port","Physical Damage","Blinking Issues","Insulation Resistance Failure","False Charging / Self Charging","Over Voltage","Faulty LED Lights","Tampered Issues","Blackout","Port Issue"];
+let HUBR=["Swollen battery","Burn marks, smoke smell, melting, heat marks","Water ingress or suspected liquid damage","Cracked casing or structural damage","Exposed wiring or damaged harness","Broken charge/discharge port","Bent, burnt, or broken connector pins","Deep discharge below approved recovery threshold","Battery not charging after safe recovery attempt","BMS communication failure","Suspected cell imbalance","Abnormal heating during charging","Repeated battery shutdown","Intermittent power cut under load","Missing or damaged IoT device","Firmware/configuration issue requiring technical tools","Battery involved in accident","Battery flagged for warranty claim","Suspected theft or tampering","Non-repairable or scrap candidate"];
+let HUBD=["Eldoret Warehouse","Emerald Business Park Warehouse","Graphite Warehouse","Kakamega Warehouse"];
+let ACTIONS=["Tested battery","Replaced cells","Recalibrated BMS","Firmware update","Cleaned terminals","Charged battery","Remapped battery","Swapped battery","Moved to hub","Escalated"];
+const OLD={reg:[99,276,66,179,1290],st:[525,1175,0,100,11,99]};
+const $=id=>document.getElementById(id);
+const MEM={},LS={get(k){try{return localStorage.getItem(k)}catch(e){return k in MEM?MEM[k]:null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete MEM[k]}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* PASTE YOUR GOOGLE WEB APP URL BETWEEN THE QUOTES (see setup guide) */
+const API="https://script.google.com/macros/s/AKfycbwlEbkDJ_Pkf6lY0WX99dFj8crkii9yxzdrVt3b_Y1eJz1_JcDc1fXb4x9B98ZVjYsSkw/exec";
+let reports=[],files=[],USERS=[],REQS=[];
+
+function radios(el,name,list){$(el).innerHTML=list.map((v,i)=>`<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
+function checks(el,name,list){$(el).innerHTML=list.map(v=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+const getLists=()=>({tech:TECH,region:REGION,status:STATUS,mapping:MAPPING,itypes:ISSUES,actions:ACTIONS,hubr:HUBR,hubd:HUBD});
+const DEF=JSON.parse(JSON.stringify(getLists()));
+function setLists(L){if(L.tech)TECH=L.tech;if(L.region)REGION=L.region;if(L.status)STATUS=L.status;if(L.mapping)MAPPING=L.mapping;if(L.itypes)ISSUES=L.itypes;if(L.actions)ACTIONS=L.actions;if(L.hubr)HUBR=L.hubr;if(L.hubd)HUBD=L.hubd}
+try{const L=JSON.parse(LS.get("bt_lists")||"null");if(L)setLists(L)}catch(e){}
+function renderForm(){
+  const keep=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+  const sel={tech:keep("tech"),region:keep("region"),status:keep("status"),mapping:keep("mapping"),act:keep("act"),it:keep("it"),hr:keep("hr")};
+  radios("tech","tech",[...TECH,"Other"]);radios("region","region",REGION);radios("status","status",STATUS);radios("mapping","mapping",MAPPING);checks("actions","act",ACTIONS);checks("itypes","it",ISSUES);checks("hubr","hr",HUBR);
+  {const hv=$("hubd").value;$("hubd").innerHTML='<option value="">Choose destination…</option>'+HUBD.map(v=>`<option>${esc(v)}</option>`).join("");$("hubd").value=hv}
+  for(const n in sel)sel[n].forEach(v=>{const e=[...document.querySelectorAll(`input[name=${n}]`)].find(x=>x.value===v);if(e)e.checked=true});
+  if(!val("mapping")){const e=[...document.querySelectorAll("input[name=mapping]")].find(x=>x.value==="None");if(e)e.checked=true}
+  document.querySelectorAll("input[name=tech]").forEach(r=>r.onchange=()=>$("techOther").classList.toggle("hidden",val("tech")!=="Other"));
+  document.querySelectorAll("input[name=status]").forEach(r=>r.onchange=toggleHub);toggleHub();
+}
+function toggleHub(){$("hubCard").classList.toggle("hidden",val("status")!=="Move to Hub")}
+/* options tab */
+const LKEYS=[["tech","Technicians"],["region","Regions"],["status","Battery statuses"],["mapping","Mapping issues"],["itypes","Issue types"],["actions","Action taken choices"],["hubr","Move to Hub reasons"],["hubd","Hub destinations"]];
+let saveTm=0,saving=false;
+const optMsg=t=>{const e=$("optMsg");if(e)e.textContent=t};
+function renderOpts(){const L=getLists();
+  $("optBox").innerHTML='<div class="msg inf">Add or remove choices here. The form updates for everyone. <b id="optMsg"></b></div>'+LKEYS.map(([k,t])=>`<div class="card"><h2>${t}</h2><div class="files" style="margin:0 0 10px">${L[k].map((v,i)=>`<span class="f">${esc(v)} <button data-k="${k}" data-i="${i}" aria-label="Remove">×</button></span>`).join("")}</div><div class="row2"><input type="text" id="add_${k}" placeholder="Add new…"><button class="btn s" data-add="${k}">Add</button></div></div>`).join("")+usersCard();
+  $("optBox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const a=getLists()[b.dataset.k];if(confirm("Remove “"+a[+b.dataset.i]+"”? Past reports keep it.")){a.splice(+b.dataset.i,1);changed()}});
+  $("optBox").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addOpt(b.dataset.add));
+  LKEYS.forEach(([k])=>$("add_"+k).onkeydown=e=>{if(e.key==="Enter")addOpt(k)});bindUsers()}
+function addOpt(k){const a=getLists()[k],v=$("add_"+k).value.trim();if(!v)return;if(a.some(x=>x.toLowerCase()===v.toLowerCase())){optMsg("Already in the list.");return}a.push(v);changed()}
+function changed(){renderForm();renderOpts();renderAll();optMsg("Saving…");saving=true;clearTimeout(saveTm);saveTm=setTimeout(saveLists,500)}
+async function saveLists(){const L=getLists();LS.set("bt_lists",JSON.stringify(L));
+  if(!API.startsWith("http")){saving=false;optMsg("Saved on this device only.");return}
+  try{const j=await api({action:"saveLists",lists:L});optMsg(j.ok?"✅ Saved for everyone.":"Could not save: "+(j.error||"error"))}
+  catch(e){optMsg("Could not save. Check your connection.")}
+  saving=false}
+renderForm();renderOpts();
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["form","list","ov","opt"].forEach(t=>$("p-"+t).classList.toggle("hidden",t!==b.dataset.t));if(location.hash!=="#"+b.dataset.t)try{history.replaceState(null,"","#"+b.dataset.t)}catch(e){}});
+
+function note(t,c){$("notice").innerHTML=`<div class="msg ${c}">${t}</div>`}
+
+/* uploads */
+function renderFiles(){$("files").innerHTML=files.map((f,i)=>`<span class="f">${esc(f.name)} <button data-i="${i}" aria-label="Remove">×</button></span>`).join("");
+$("files").querySelectorAll("button").forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);renderFiles()})}
+function addFiles(list){for(const f of list){if(f.size>10*1024*1024){alert(f.name+" is over 10 MB.");continue}files.push(f)}renderFiles()}
+$("drop").onclick=()=>$("file").click();
+$("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+["dragover","dragenter"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("over")}));
+["dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("over")}));
+$("drop").addEventListener("drop",e=>{addFiles(e.dataTransfer.files)});
+
+/* submit */
+const toB64=f=>new Promise((res,rej)=>{
+ if(f.type.startsWith("image/")){const img=new Image,u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8).split(",")[1])};img.onerror=()=>rej(new Error("Could not read image"));img.src=u;return}
+ const r=new FileReader;r.onload=()=>res(r.result.split(",")[1]);r.onerror=()=>rej(new Error("Could not read file"));r.readAsDataURL(f)});
+$("submit").onclick=async()=>{
+  const tech=val("tech")==="Other"?$("techOther").value.trim():val("tech");
+  const d={tech,region:val("region"),station:$("station").value.trim(),oem:$("oem").value.trim(),bms:$("bms").value.trim(),bid:$("bid").value.trim(),
+    status:val("status"),mapping:val("mapping"),issue:$("issue").value.trim(),action:$("action").value.trim(),
+    actions:[...document.querySelectorAll("input[name=act]:checked")].map(x=>x.value),itypes:[...document.querySelectorAll("input[name=it]:checked")].map(x=>x.value),hubr:val("status")==="Move to Hub"?[...document.querySelectorAll("input[name=hr]:checked")].map(x=>x.value):[],hubd:val("status")==="Move to Hub"?$("hubd").value:"",tdesc:$("tdesc").value.trim(),start:$("tStart").value,end:$("tEnd").value,mins:calcMins(),ts:Date.now()};
+  const miss=[["tech","Technician name"],["region","Region"],["station","Station"],["oem","Battery manufacturer"],["status","Battery status"] ].filter(([k])=>!d[k]);
+  if(!d.action&&!d.actions.length)miss.push(["a","Action taken"]);
+  if(!d.mins)miss.push(["t","Start and end time"]);
+  if(!d.issue&&!d.itypes.length)miss.push(["i","Issue type or details"]);
+  if(d.status==="Move to Hub"&&(!d.hubr.length||!d.hubd))miss.push(["h","Move to Hub reason and destination"]);
+  if(miss.length){$("result").innerHTML=`<div class="msg err">Please complete: ${miss.map(m=>esc(m[1])).join(", ")}.</div>`;scrollTo({top:0,behavior:"smooth"});return}
+  const btn=$("submit");btn.disabled=true;btn.textContent="Submitting…";
+  try{
+    d.files=[];
+    for(const f of files){d.files.push({name:f.name,type:f.type.startsWith("image/")?"image/jpeg":f.type,data:await toB64(f)})}
+    if(API.startsWith("http")){const j=await api({action:"add",report:d});if(!j.ok)throw new Error(j.error||"Server error");d.files=[];reports.unshift({id:"n"+d.ts,...d})}
+    else{reports.unshift({id:"l"+d.ts,...d,files:[]});LS.set("bt_local",JSON.stringify(reports))}
+    $("result").innerHTML=`<div class="msg ok">✅ Report submitted. Thank you, ${esc(tech)}!</div>`;
+    document.querySelectorAll("input[type=text],input[type=time],textarea").forEach(x=>x.value="");showDur();
+    document.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(x=>x.checked=false);
+    document.querySelector('input[name=mapping][value=None]').checked=true;$("techOther").classList.add("hidden");files=[];$("hubd").value="";toggleHub();renderFiles();renderAll();
+  }catch(e){$("result").innerHTML=`<div class="msg err">Could not submit: ${esc(e.message||e.code||"try again")}.</div>`}
+  btn.disabled=false;btn.textContent="Submit report";scrollTo({top:0,behavior:"smooth"});
+};
+
+/* views */
+const bars=(labels,nums)=>{const m=Math.max(...nums,1);return labels.map((l,i)=>`<div class="bar-row"><span>${esc(l)}</span><div class="bar"><i style="width:${nums[i]/m*100}%"></i></div><b>${nums[i].toLocaleString()}</b></div>`).join("")};
+const fmt=m=>m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+" min";
+const filtered=()=>{const q=$("q").value.toLowerCase(),f=$("dFrom").value?new Date($("dFrom").value+"T00:00:00").getTime():0,t=$("dTo").value?new Date($("dTo").value+"T23:59:59").getTime():Infinity;return reports.filter(r=>(!q||JSON.stringify(r).toLowerCase().includes(q))&&r.ts>=f&&r.ts<=t)};
+function calcMins(){const a=$("tStart").value,b=$("tEnd").value;if(!a||!b)return 0;const [h1,m1]=a.split(":").map(Number),[h2,m2]=b.split(":").map(Number);let m=(h2*60+m2)-(h1*60+m1);if(m<0)m+=1440;return m}
+function showDur(){const m=calcMins();$("dur").textContent=m?"Time spent: "+fmt(m):"Time spent: pick start and end time"}
+["tStart","tEnd"].forEach(i=>$(i).onchange=showDur);
+document.querySelectorAll("[data-now]").forEach(b=>b.onclick=()=>{const n=new Date();$(b.dataset.now).value=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");showDur()});
+radios("perChips","per",["Today","Last 7 days","Last 30 days","All time"]);document.querySelector("input[name=per][value='All time']").checked=true;
+document.querySelectorAll("input[name=per]").forEach(r=>r.onchange=()=>renderSummary());
+function renderSummary(){
+  const p=val("per")||"All time",now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const from=p==="Today"?d0:p==="Last 7 days"?d0-6*864e5:p==="Last 30 days"?d0-29*864e5:0;
+  const rows=reports.filter(r=>r.ts>=from),n=rows.length,cnt=f=>rows.filter(f).length;
+  const rep=cnt(r=>r.status==="Repaired"),hub=cnt(r=>r.status==="Move to Hub"),nf=cnt(r=>/non faulty/i.test(r.status)),mp=cnt(r=>r.mapping&&r.mapping!=="None");
+  const timed=rows.filter(r=>r.mins>0),avg=timed.length?Math.round(timed.reduce((x,r)=>x+r.mins,0)/timed.length):0,tot=rows.reduce((x,r)=>x+(+r.mins||0),0);
+  const pc=x=>n?Math.round(x/n*100)+"%":"–",k=(v,l,w)=>`<div class="kpi${w?" w":""}"><b>${v}</b><small>${l}</small></div>`;
+  $("kpis").innerHTML=k(n,"Reports")+k(rep+" · "+pc(rep),"Repaired")+k(hub+" · "+pc(hub),"Moved to hub")+k(nf,"Non faulty / already resolved")+k(mp,"With a mapping issue",mp>0)+k(avg?fmt(avg):"–","Average time per battery")+k(tot?fmt(tot):"–","Total time logged")+k(new Set(rows.map(r=>r.tech)).size,"Technicians active");
+  const pend=cnt(r=>/pending escalation/i.test(r.status)),na=cnt(r=>/not physically/i.test(r.status)),scrap=cnt(r=>(r.hubr||[]).some(h=>/scrap/i.test(h))),e149=cnt(r=>r.mapping==="Error 149");
+  const day=now.toDateString(),missing=TECH.filter(t=>!reports.some(r=>r.tech===t&&new Date(r.ts).toDateString()===day));
+  const a=(c,l)=>`<div class="td"><span>${l}</span><span class="pill ${c?"p":"d"}">${c}</span></div>`;
+  $("attn").innerHTML=a(pend,"Mapping: pending escalation")+a(na,"Not physically at the station")+a(scrap,"Scrap candidates sent to hub")+a(e149,"Error 149")+`<div class="td"><span>Not yet submitted today</span><span class="meta" style="text-align:right">${missing.length?esc(missing.join(", ")):"Everyone ✓"}</span></div>`;
+  const top=(list,get)=>{const c=list.map(x=>[x,rows.filter(r=>get(r,x)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);return c.length?bars(c.map(x=>x[0]),c.map(x=>x[1])):'<p class="hint">Nothing yet.</p>'};
+  $("topIssues").innerHTML=top(ISSUES,(r,x)=>(r.itypes||[]).includes(x));$("topHub").innerHTML=top(HUBR,(r,x)=>(r.hubr||[]).includes(x));
+  const ts=TECH.map(t=>{const a=rows.filter(r=>r.tech===t),m=a.filter(r=>r.mins>0);return [t,a.length,m.length?Math.round(m.reduce((x,r)=>x+r.mins,0)/m.length):0]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  $("techSum").innerHTML=ts.length?bars(ts.map(x=>x[0]+(x[2]?" · avg "+fmt(x[2]):"")),ts.map(x=>x[1])):'<p class="hint">Nothing yet.</p>';
+}
+function renderAll(){
+  renderSummary();
+  reports.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $("cnt").textContent=reports.length?`(${reports.length})`:"";
+  const q=$("q").value.toLowerCase();
+  const rows=filtered();
+  $("reports").innerHTML=rows.length?rows.slice(0,100).map(r=>`<div class="rep"><h3>${esc(r.station)} · ${esc(r.oem)}</h3>
+  <div class="meta">${esc(r.tech)} · ${esc(r.region)} · ${new Date(r.ts).toLocaleString()}</div>
+  <span class="badge">${esc(r.status)}</span>${r.mapping&&r.mapping!=="None"?`<span class="badge w">⚠ ${esc(r.mapping)}</span>`:""}
+  ${r.mins?`<span class="badge">⏱ ${fmt(r.mins)}</span>`:""}${r.bms?`<span class="badge">BMS ${esc(r.bms)}</span>`:""}${r.bid?`<span class="badge">ID ${esc(r.bid)}</span>`:""}
+  <div class="lbl">Issue</div><div>${(r.itypes||[]).map(t=>`<span class="badge w">${esc(t)}</span>`).join("")} ${esc(r.issue)}</div>
+  <div class="lbl">Action taken</div><div>${esc([...(r.actions||[]),r.action].filter(Boolean).join(" · "))}</div>
+  ${(r.hubr&&r.hubr.length)||r.hubd?`<div class="lbl">Move to Hub</div><div>${r.hubd?"📍 "+esc(r.hubd)+" ":""}${(r.hubr||[]).map(t=>`<span class="badge w">${esc(t)}</span>`).join("")}</div>`:""}${r.tdesc?`<div class="lbl">Technician description</div><div>${esc(r.tdesc)}</div>`:""}${r.extra&&Object.keys(r.extra).length?`<div class="lbl">More details</div><div class="meta">${Object.entries(r.extra).map(([k,v])=>esc(k)+": "+esc(v)).join(" · ")}</div>`:""}${(r.files||[]).length?`<div class="lbl">Uploads</div>`+r.files.map(f=>(f.type||"").startsWith("image/")?`<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.thumb||f.url)}" alt="${esc(f.name)}"></a>`:`<div><a href="${esc(f.url)}" target="_blank" rel="noopener">📄 ${esc(f.name)}</a></div>`).join(""):""}</div>`).join(""):`<div class="msg inf">No reports yet.</div>`;
+  $("sLive").textContent=reports.length;
+  $("shown").textContent=`Showing ${Math.min(rows.length,100)} of ${rows.length} matching reports${rows.length>100?" (use Export to get all)":""}`;
+  const now=new Date(),day=now.toDateString(),late=now.getHours()>=17;
+  const tr=reports.filter(r=>new Date(r.ts).toDateString()===day);
+  const missing=TECH.filter(t=>!tr.some(r=>r.tech===t)).length;
+  $("tdHint").textContent=`${tr.length} report${tr.length===1?"":"s"} today · ${missing} technician${missing===1?"":"s"} yet to submit · deadline 5 pm`;
+  $("today").innerHTML=TECH.map(t=>{const n=tr.filter(r=>r.tech===t).length;return `<div class="td"><span>${esc(t)}</span>${n?`<span class="pill d">✓ ${n} submitted</span>`:`<span class="pill ${late?"o":"p"}">${late?"Overdue":"Pending"}</span>`}</div>`}).join("");
+  $("liveStatus").innerHTML=bars(STATUS,STATUS.map(s=>reports.filter(r=>r.status===s).length));
+  const tm=TECH.map(t=>{const a=reports.filter(r=>r.tech===t&&r.mins>0);return a.length?Math.round(a.reduce((x,r)=>x+r.mins,0)/a.length):0});
+  $("hubStat").innerHTML=bars(HUBR,HUBR.map(h=>reports.filter(r=>(r.hubr||[]).includes(h)).length));
+  $("avgT").innerHTML=bars(TECH,tm)+`<p class="hint">Total time logged: ${fmt(reports.reduce((x,r)=>x+(+r.mins||0),0))}</p>`;
+}
+$("q").oninput=renderAll;
+$("oReg").innerHTML=bars(LEG_R,OLD.reg);$("oStat").innerHTML=bars(LEG_S,OLD.st);
+/* bulk export / import */
+const HEADS=["Date","Technician","Region","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Initial Issue","Issue types","Action chips","Action Taken","Work start","Work end","Minutes spent","Hub reasons","Hub destination","Technician description","Files","Other columns","Submitted by"];
+const rowOf=r=>[new Date(r.ts).toLocaleString(),r.tech,r.region,r.station,r.oem,r.bms,r.bid,r.status,r.mapping,r.issue,(r.itypes||[]).join(", "),(r.actions||[]).join(", "),r.action,r.start||"",r.end||"",r.mins||"",(r.hubr||[]).join("; "),r.hubd||"",r.tdesc||"",(r.files||[]).map(f=>f.url).join(" "),Object.entries(r.extra||{}).map(([k,v])=>k+": "+v).join("; "),r.by||""];
+const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+$("csv").onclick=()=>{const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="\ufeff"+[HEADS,...filtered().map(rowOf)].map(r=>r.map(cell).join(",")).join("\n");save(new Blob([csv],{type:"text/csv"}),"battery-reports.csv")};
+$("xls").onclick=()=>{if(typeof XLSX==="undefined"){alert("Excel export needs an internet connection to load. Use CSV instead.");return}
+  const rows=filtered(),wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),n);
+  const sec=(t,list,get)=>[[t,"Count"],...list.map(n=>[n,rows.filter(r=>get(r,n)).length]),[]];
+  const mins=rows.reduce((x,r)=>x+(+r.mins||0),0);
+  const tt=TECH.map(t=>{const a=rows.filter(r=>r.tech===t),m=a.reduce((x,r)=>x+(+r.mins||0),0),w=a.filter(r=>r.mins>0).length;return [t,a.length,m,w?Math.round(m/w):0]});
+  add("All reports",[HEADS,...rows.map(rowOf)]);
+  add("Summary",[["Total reports",rows.length],["Total minutes logged",mins],[],["By technician","Reports","Total minutes","Avg minutes per battery"],...tt,[],
+    ...sec("By region",REGION,(r,n)=>r.region===n),...sec("By battery status",STATUS,(r,n)=>r.status===n),...sec("By mapping issue",MAPPING,(r,n)=>r.mapping===n),
+    ...sec("By issue type",ISSUES,(r,n)=>(r.itypes||[]).includes(n)),...sec("Move to Hub by reason",HUBR,(r,n)=>(r.hubr||[]).includes(n)),...sec("Move to Hub by destination",HUBD,(r,n)=>r.hubd===n)]);
+  add("Move to Hub",[HEADS,...rows.filter(r=>r.status==="Move to Hub").map(rowOf)]);
+  add("Previous tracker",[["Region","Responses"],...LEG_R.map((n,x)=>[n,OLD.reg[x]]),[],["Battery status","Responses"],...LEG_S.map((n,x)=>[n,OLD.st[x]])]);
+  XLSX.writeFile(wb,"battery-tracker-compiled.xlsx")};
+const FIELDS=[["tech","Technician"],["region","Region"],["station","Station"],["oem","Battery manufacturer"],["bms","BMS version"],["bid","Battery ID / serial"],["status","Battery status"],["mapping","Mapping issue"],["itypes","Issue type"],["issue","Initial issue"],["action","Action taken"],["tdesc","Technician description"],["hubr","Move to Hub reasons"],["hubd","Hub destination"],["ts","Date / time"],["start","Work start"],["end","Work end"],["mins","Minutes spent"]];
+const GUESS={tech:["technician name","technician","tech","name"],region:["region","area","zone"],station:["station","site","location"],oem:["battery manufacturer","battery oem","manufacturer","oem","make"],bms:["cbak bms version","bms version","bms","firmware"],bid:["battery id","battery serial","serial","pack id","battery no"],status:["battery status","status"],mapping:["mapping issue","mapping"],itypes:["issue type","issue types","type of issue","fault type","category"],issue:["initial issue","issue","fault","problem","complaint"],action:["action taken","action","repair notes","resolution","work done","remarks"],tdesc:["technician description","description","technician notes","notes"],hubr:["move to hub reason","hub reason","reason"],hubd:["destination location","hub destination","destination hub","destination"],ts:["completion time","date","timestamp","time"],start:["work start"],end:["work end"],mins:["minutes spent","time spent","duration","mins"]};
+const nm=h=>String(h).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function guessCols(hdr){const H=hdr.map(nm),used=new Set(),map={};
+  for(const [k] of FIELDS){let f=-1;
+    for(const g of GUESS[k]){const i=H.findIndex((h,x)=>!used.has(x)&&h===g);if(i>=0){f=i;break}}
+    if(f<0)for(const g of GUESS[k]){const i=H.findIndex((h,x)=>!used.has(x)&&h.includes(g));if(i>=0){f=i;break}}
+    map[k]=f;if(f>=0)used.add(f)}
+  return map}
+function findHeader(aoa){const cnt=aoa.slice(0,15).map(r=>r.filter(c=>String(c).trim()!=="").length);const mx=Math.max(...cnt,0);const hi=Math.max(0,cnt.findIndex(n=>n>=mx*0.7&&n>0));
+  const seen={};const hdr=(aoa[hi]||[]).map((c,i)=>{let h=String(c).trim()||"Column "+(i+1);seen[h]=(seen[h]||0)+1;return seen[h]>1?h+" ("+seen[h]+")":h});
+  return {hdr,data:aoa.slice(hi+1).filter(r=>r.some(c=>String(c).trim()!==""))}}
+const sv=v=>v instanceof Date?v.toLocaleString():String(v==null?"":v).trim();
+function buildReports(data,map,hdr){const out=[];let skip=0;
+  data.forEach(row=>{const g=k=>map[k]>=0?row[map[k]]:"";
+    const t=g("ts");let ts=t instanceof Date?t.getTime():(typeof t==="number"?Math.round((t-25569)*864e5):Date.parse(t));if(!ts||isNaN(ts))ts=Date.now();
+    const used=new Set(Object.values(map).filter(x=>x>=0)),extra={};
+    hdr.forEach((h,i)=>{if(!used.has(i)){const v=sv(row[i]);if(v)extra[h]=v.slice(0,500)}});
+    const r={ts,tech:sv(g("tech")),region:sv(g("region")),station:sv(g("station")),oem:sv(g("oem")),bms:sv(g("bms")),bid:sv(g("bid")),status:sv(g("status")),mapping:sv(g("mapping"))||"None",issue:sv(g("issue")),action:sv(g("action")),actions:[],hubr:sv(g("hubr")).split(/[;|]/).map(x=>x.trim()).filter(Boolean),hubd:sv(g("hubd")),tdesc:sv(g("tdesc")),itypes:sv(g("itypes")).split(/[,;|]/).map(x=>x.trim()).filter(Boolean),start:sv(g("start")),end:sv(g("end")),mins:Number(g("mins"))||0,files:[],extra};
+    if(r.tech||r.station||r.status||r.issue||Object.keys(extra).length)out.push(r);else skip++});
+  return {out,skip}}
+
+let WB=null,FNAME="",SHEET=0,PARSED=null;
+$("impBtn").onclick=()=>$("imp").click();
+$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{if(typeof XLSX==="undefined")throw new Error("Spreadsheet reader not loaded. Check your internet connection.");
+    WB=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});FNAME=f.name;SHEET=0;showMap()}
+  catch(err){$("impBox").innerHTML=`<div class="msg err">${esc(err.message||"Could not read file")}</div>`}};
+function showMap(){
+  const aoa=XLSX.utils.sheet_to_json(WB.Sheets[WB.SheetNames[SHEET]],{header:1,defval:"",raw:true,blankrows:false});
+  PARSED=findHeader(aoa);const {hdr,data}=PARSED,g=guessCols(hdr);
+  const opts='<option value="-1">— skip —</option>'+hdr.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join("");
+  const sh=WB.SheetNames.length>1?`<label class="hint">Sheet <select id="shSel">${WB.SheetNames.map((n,i)=>`<option value="${i}"${i===SHEET?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`:"";
+  $("impBox").innerHTML=`<div class="msg inf"><b>${data.length}</b> rows found in ${esc(FNAME)}. ${sh}<p class="hint" style="margin:8px 0">Check how your columns match. Anything you leave as “skip” is still kept under “More details”.</p>
+  <div class="grid">${FIELDS.map(([k,l])=>`<label class="hint" style="margin:0">${l}<select id="m_${k}">${opts}</select></label>`).join("")}</div>
+  <p class="hint" style="margin:8px 0 0">Rows already in the tracker are skipped automatically.</p>
+  <div class="tools" style="margin:10px 0 0"><button class="btn s" id="goImp">Import ${data.length} rows</button><button class="btn s" id="noImp">Cancel</button></div></div>`;
+  FIELDS.forEach(([k])=>$("m_"+k).value=g[k]);
+  if($("shSel"))$("shSel").onchange=e=>{SHEET=+e.target.value;showMap()};
+  $("noImp").onclick=()=>{PARSED=null;$("impBox").innerHTML=""};
+  $("goImp").onclick=()=>{const map={};FIELDS.forEach(([k])=>map[k]=+$("m_"+k).value);
+    const {out,skip}=buildReports(PARSED.data,map,PARSED.hdr);
+    if(!out.length){$("impBox").insertAdjacentHTML("afterbegin",'<div class="msg err">No usable rows. Match at least Technician, Station or Status.</div>');return}
+    const key=r=>[r.ts,r.tech,r.station,r.bid].join("|"),have=new Set(reports.map(key)),fresh=out.filter(r=>!have.has(key(r))),skipped=out.length-fresh.length;
+    if(!fresh.length){$("impBox").innerHTML=`<div class="msg inf">All ${out.length} rows are already in the tracker. Nothing to import.</div>`;return}
+    doImport(fresh,skipped)}}
+async function doImport(list,skipped){
+  try{if(API.startsWith("http")){for(let i=0;i<list.length;i+=200){$("impBox").innerHTML=`<div class="msg inf">Importing… ${Math.min(i+200,list.length)} of ${list.length}</div>`;
+      const j=await api({action:"bulk",reports:list.slice(i,i+200)});if(!j.ok)throw new Error(j.error||"Server error")}}
+    reports=[...list.map((r,i)=>({id:"i"+r.ts+"_"+i,...r})),...reports];
+    if(!API.startsWith("http"))LS.set("bt_local",JSON.stringify(reports));
+    $("impBox").innerHTML=`<div class="msg ok">✅ Imported ${list.length} reports.${skipped?` ${skipped} already there, skipped.`:""}</div>`;renderAll();
+  }catch(err){$("impBox").innerHTML=`<div class="msg err">Import stopped: ${esc(err.message||"error")}. Some rows may already be saved.</div>`}}
+$("tplBtn").onclick=()=>{if(typeof XLSX==="undefined"){alert("The template needs an internet connection to load.");return}
+  const cols=["Date","Technician","Region","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Issue types","Initial Issue","Action Taken","Work start","Work end","Minutes spent","Move to Hub reasons","Hub destination","Technician description"];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([cols]),"Reports");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["How to fill"],["One row per battery. Keep the column names in row 1."],["Date: for example 2026-12-08 14:30"],["Issue types and Move to Hub reasons: separate several with ; (semicolon)"],["Battery Status, Mapping Issue and Hub destination: use the same wording as the lists on the site"],["Any extra columns you add are kept under More details"],["Rows already in the tracker are skipped"]]),"Instructions");
+  XLSX.writeFile(wb,"battery-tracker-template.xlsx")};
+$("dFrom").onchange=$("dTo").onchange=renderAll;
+
+/* login & access */
+let TOKEN=LS.get("bt_token")||"",ME=null,pullTm=0;
+try{ME=JSON.parse(LS.get("bt_me")||"null")}catch(e){}
+async function api(b){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...b,token:TOKEN})});const j=await r.json();if(!j.ok&&j.error==="AUTH")logout(true);return j}
+const pub=async b=>(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)})).json();
+function lmsg(t,ok){const e=$("loginMsg");e.textContent=t||"";e.className="msg "+(ok?"ok":"err")+(t?"":" hidden");e.style.margin="12px 0 0"}
+function applyRole(){document.body.classList.toggle("isadmin",!ME||ME.role==="admin");$("who").textContent=ME?(ME.name||ME.email):"";$("logout").classList.toggle("hidden",!ME)}
+function showLogin(m){$("login").classList.remove("hidden");$("app").classList.add("hidden");$("logout").classList.add("hidden");lmsg(m||"")}
+function logout(expired){clearInterval(pullTm);TOKEN="";ME=null;LS.del("bt_token");LS.del("bt_me");reports=[];$("notice").innerHTML="";renderAll();showLogin(expired===true?"Session expired. Please sign in again.":"")}
+$("logout").onclick=()=>logout();
+document.querySelectorAll("input[name=lm]").forEach(r=>r.onchange=()=>{const up=val("lm")==="up";$("lmIn").classList.toggle("hidden",up);$("lmUp").classList.toggle("hidden",!up);lmsg("")});
+$("lPw").onkeydown=e=>{if(e.key==="Enter")$("loginBtn").click()};
+$("loginBtn").onclick=async()=>{lmsg("");const b=$("loginBtn");b.disabled=true;
+  try{const j=await pub({action:"login",email:$("lEmail").value,password:$("lPw").value});if(!j.ok)throw new Error(j.error);
+    TOKEN=j.token;ME=j.user;LS.set("bt_token",TOKEN);LS.set("bt_me",JSON.stringify(ME));$("lPw").value="";startApp()}
+  catch(e){lmsg(e.message||"Could not sign in")}b.disabled=false};
+$("signupBtn").onclick=async()=>{lmsg("");if($("sPw").value!==$("sPw2").value){lmsg("Passwords do not match.");return}
+  const b=$("signupBtn");b.disabled=true;
+  try{const j=await pub({action:"signup",name:$("sName").value,email:$("sEmail").value,password:$("sPw").value});if(!j.ok)throw new Error(j.error);
+    lmsg("✅ Request sent. You will get an email when the admin approves it.",true);["sName","sEmail","sPw","sPw2"].forEach(i=>$(i).value="")}
+  catch(e){lmsg(e.message||"Could not send request")}b.disabled=false};
+function startApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden");applyRole();
+  const m=ME&&TECH.find(t=>t.toLowerCase()===String(ME.name||"").toLowerCase());
+  if(m){const e=[...document.querySelectorAll("input[name=tech]")].find(x=>x.value===m);if(e)e.checked=true}
+  pull();clearInterval(pullTm);pullTm=setInterval(pull,30000);refreshUsers()}
+/* admin: logins */
+function usersCard(){if(!API.startsWith("http"))return"";
+  return `<div class="card"><h2>👥 Logins &amp; access requests</h2><p class="hint">Only you (admin) can change the site. Technicians sign in with these details.</p>
+  ${REQS.length?`<div class="lbl">Waiting for your approval</div>`+REQS.map(r=>`<div class="td"><span>${esc(r.name)}<br><small class="meta">${esc(r.email)}</small></span><span><button class="btn s" data-dec="${esc(r.id)}" data-d="approve">Accept</button> <button class="btn s" data-dec="${esc(r.id)}" data-d="decline">Decline</button></span></div>`).join(""):""}
+  <div class="lbl">Active logins</div>${USERS.length?USERS.map(u=>`<div class="td"><span>${esc(u.name||"")}<br><small class="meta">${esc(u.email)}</small></span><span><button class="btn s" data-rs="${esc(u.email)}">Reset password</button> <button class="btn s" data-rm="${esc(u.email)}">Remove</button></span></div>`).join(""):'<p class="hint">No technician logins yet.</p>'}
+  <div class="lbl">Add a login</div><div class="grid"><input type="text" id="uEmail" inputmode="email" placeholder="Email"><input type="text" id="uName" list="tlist" placeholder="Name (as on the form)"></div>
+  <div class="row2" style="margin-top:8px"><input type="text" id="uPw" placeholder="Password (min 6)"><button class="btn s" id="uAdd">Add</button></div><datalist id="tlist">${TECH.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></div>`}
+async function refreshUsers(){if(!API.startsWith("http")||!ME||ME.role!=="admin")return;const j=await api({action:"listUsers"});if(j.ok){USERS=j.users;REQS=j.requests;renderOpts()}}
+function bindUsers(){const b=$("optBox");
+  b.querySelectorAll("[data-dec]").forEach(x=>x.onclick=async()=>{const j=await api({action:"decide",id:x.dataset.dec,decision:x.dataset.d});await refreshUsers();optMsg(j.ok?(x.dataset.d==="approve"?"Approved.":"Declined."):(j.error||"Failed"))});
+  b.querySelectorAll("[data-rs]").forEach(x=>x.onclick=async()=>{const pw=prompt("New password for "+x.dataset.rs+" (min 6 characters)");if(!pw)return;const u=USERS.find(u=>u.email===x.dataset.rs);const j=await api({action:"saveUser",email:x.dataset.rs,name:u?u.name:"",password:pw});optMsg(j.ok?"Password changed.":(j.error||"Failed"))});
+  b.querySelectorAll("[data-rm]").forEach(x=>x.onclick=async()=>{if(!confirm("Remove login for "+x.dataset.rm+"?"))return;const j=await api({action:"deleteUser",email:x.dataset.rm});await refreshUsers();optMsg(j.ok?"Removed.":(j.error||"Failed"))});
+  const a=$("uAdd");if(a)a.onclick=async()=>{const j=await api({action:"saveUser",email:$("uEmail").value,name:$("uName").value,password:$("uPw").value});if(j.ok){await refreshUsers();optMsg("Login saved.")}else optMsg(j.error||"Failed")}}
+
+/* connect */
+function load(){try{reports=JSON.parse(LS.get("bt_local")||"[]")}catch(e){reports=[]}renderAll()}
+async function pull(){try{const j=await api({action:"pull"});if(!j.ok)throw 0;reports=j.reports;$("notice").innerHTML="";if(j.lists&&!saving&&JSON.stringify({...DEF,...j.lists})!==JSON.stringify(getLists())){setLists({...DEF,...j.lists});LS.set("bt_lists",JSON.stringify(getLists()));renderForm();renderOpts()}renderAll()}catch(e){if(TOKEN)note("Could not load shared reports. Check your connection.","err")}}
+(()=>{
+  const t=location.hash.slice(1),go=x=>{const b=document.querySelector(`[data-t=${x}]`);if(b)b.click()};
+  if(!API.startsWith("http")){showLogin("🔒 Locked: this site is not connected to its Google backend yet, so nobody can sign in. Paste your Web app URL into the file (the line that says PASTE_YOUR_WEB_APP_URL_HERE) and open it again.");["loginBtn","signupBtn"].forEach(i=>$(i).disabled=true);return}
+  if(TOKEN&&ME){startApp();if(["list","ov"].includes(t)||(t==="opt"&&ME.role==="admin"))go(t)}else showLogin();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://njihiajeff526-oss.github.io/battery-maintenance-kenya/sitemap.xml

@@ -121,12 +121,13 @@ body:not(.isadmin) .adm{display:none!important}
 
 <section id="p-form">
 <div id="result"></div>
+<div class="card"><h2>County <span class="req">*</span></h2><select id="county" required></select></div>
+
 <div class="card"><h2><span class="n">1</span>Region <span class="req">*</span></h2><select id="region"></select></div>
 
 <div class="card"><h2><span class="n">2</span>Technician name <span class="req">*</span></h2><select id="tech" disabled></select></div>
 
 <div class="card"><div class="grid">
-<div><h2>County <span class="req">*</span></h2><select id="county" required></select></div>
 <div><h2><span class="n">3</span>Station <span class="req">*</span></h2><select id="station" disabled></select></div>
 <div><h2><span class="n">4</span>BATTERY MANUFACTURER <span class="req">*</span></h2><select id="oem"></select></div>
 <div><h2><span class="n">5</span>BMS VERSION</h2><input type="text" id="bms" placeholder="Optional"></div>
@@ -410,7 +411,7 @@ function overviewRows(){
   return reports.filter(r=>r.ts>=from&&keys.every(([filter,key])=>{const selected=$(filter).value;return !selected||(selected==="__missing"?!r[key]:String(r[key]||"")===selected)}));
 }
 function reportCard(r){return `<div class="rep"><h3>${esc(r.station)} · ${esc(r.oem)}</h3>
-  <div class="meta">${esc(r.tech)} · ${esc(r.region)}${r.county?" · "+esc(r.county):""} · ${new Date(r.ts).toLocaleString()}</div>
+  <div class="meta">${esc(r.tech)} · ${r.county?esc(r.county)+" · ":""}${esc(r.region)} · ${new Date(r.ts).toLocaleString()}</div>
   <span class="badge">${esc(r.status)}</span>${r.mapping&&r.mapping!=="None"?`<span class="badge w">⚠ ${esc(r.mapping)}</span>`:""}
   ${r.mins?`<span class="badge">⏱ ${fmt(r.mins)}</span>`:""}${r.bms?`<span class="badge">BMS ${esc(r.bms)}</span>`:""}${r.bid?`<span class="badge">ID ${esc(r.bid)}</span>`:""}
   <div class="lbl">Issue</div><div>${(r.itypes||[]).map(t=>`<span class="badge w">${esc(t)}</span>`).join("")} ${esc(r.issue)}</div>
@@ -477,8 +478,8 @@ $("q").oninput=renderAll;
 $("batterySearch").oninput=renderBatteryHistory;
 $("oReg").innerHTML=bars(LEG_R,OLD.reg);$("oStat").innerHTML=bars(LEG_S,OLD.st);
 /* bulk export / import */
-const HEADS=["Date","Technician","Region","County","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Initial Issue","Issue types","Action chips","Action Taken","Work start","Work end","Minutes spent","Hub reasons","Hub destination","Technician description","Files","Other columns","Submitted by"];
-const rowOf=r=>[new Date(r.ts).toLocaleString(),r.tech,r.region,r.county,r.station,r.oem,r.bms,r.bid,r.status,r.mapping,r.issue,(r.itypes||[]).join(", "),(r.actions||[]).join(", "),r.action,r.start||"",r.end||"",r.mins||"",(r.hubr||[]).join("; "),r.hubd||"",r.tdesc||"",(r.files||[]).map(f=>f.url).join(" "),Object.entries(r.extra||{}).map(([k,v])=>k+": "+v).join("; "),r.by||""];
+const HEADS=["Date","Technician","County","Region","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Initial Issue","Issue types","Action chips","Action Taken","Work start","Work end","Minutes spent","Hub reasons","Hub destination","Technician description","Files","Other columns","Submitted by"];
+const rowOf=r=>[new Date(r.ts).toLocaleString(),r.tech,r.county,r.region,r.station,r.oem,r.bms,r.bid,r.status,r.mapping,r.issue,(r.itypes||[]).join(", "),(r.actions||[]).join(", "),r.action,r.start||"",r.end||"",r.mins||"",(r.hubr||[]).join("; "),r.hubd||"",r.tdesc||"",(r.files||[]).map(f=>f.url).join(" "),Object.entries(r.extra||{}).map(([k,v])=>k+": "+v).join("; "),r.by||""];
 const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()};
 $("csv").onclick=()=>{const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="\ufeff"+[HEADS,...filtered().map(rowOf)].map(r=>r.map(cell).join(",")).join("\n");save(new Blob([csv],{type:"text/csv"}),"battery-reports.csv")};
 $("xls").onclick=()=>{if(typeof XLSX==="undefined"){alert("Excel export needs an internet connection to load. Use CSV instead.");return}
@@ -494,7 +495,7 @@ $("xls").onclick=()=>{if(typeof XLSX==="undefined"){alert("Excel export needs an
   add("Move to Hub",[HEADS,...rows.filter(r=>r.status==="Move to Hub").map(rowOf)]);
   add("Previous tracker",[["Region","Responses"],...LEG_R.map((n,x)=>[n,OLD.reg[x]]),[],["Battery status","Responses"],...LEG_S.map((n,x)=>[n,OLD.st[x]])]);
   XLSX.writeFile(wb,"battery-tracker-compiled.xlsx")};
-const FIELDS=[["tech","Technician"],["region","Region"],["county","County"],["station","Station"],["oem","Battery manufacturer"],["bms","BMS version"],["bid","Battery ID / serial"],["status","Battery status"],["mapping","Mapping issue"],["itypes","Issue type"],["issue","Initial issue"],["action","Action taken"],["tdesc","Technician description"],["hubr","Move to Hub reasons"],["hubd","Hub destination"],["ts","Date / time"],["start","Work start"],["end","Work end"],["mins","Minutes spent"]];
+const FIELDS=[["tech","Technician"],["county","County"],["region","Region"],["station","Station"],["oem","Battery manufacturer"],["bms","BMS version"],["bid","Battery ID / serial"],["status","Battery status"],["mapping","Mapping issue"],["itypes","Issue type"],["issue","Initial issue"],["action","Action taken"],["tdesc","Technician description"],["hubr","Move to Hub reasons"],["hubd","Hub destination"],["ts","Date / time"],["start","Work start"],["end","Work end"],["mins","Minutes spent"]];
 const GUESS={tech:["technician name","technician","tech","name"],region:["region","area","zone"],county:["county","county name"],station:["station","site","location"],oem:["battery manufacturer","battery oem","manufacturer","oem","make"],bms:["cbak bms version","bms version","bms","firmware"],bid:["battery id","battery serial","serial","pack id","battery no"],status:["battery status","status"],mapping:["mapping issue","mapping"],itypes:["issue type","issue types","type of issue","fault type","category"],issue:["initial issue","issue","fault","problem","complaint"],action:["action taken","action","repair notes","resolution","work done","remarks"],tdesc:["technician description","description","technician notes","notes"],hubr:["move to hub reason","hub reason","reason"],hubd:["destination location","hub destination","destination hub","destination"],ts:["completion time","date","timestamp","time"],start:["work start"],end:["work end"],mins:["minutes spent","time spent","duration","mins"]};
 const nm=h=>String(h).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 function guessCols(hdr){const H=hdr.map(nm),used=new Set(),map={};
@@ -548,7 +549,7 @@ async function doImport(list,skipped){
     $("impBox").innerHTML=`<div class="msg ok">✅ Imported ${list.length} reports.${skipped?` ${skipped} already there, skipped.`:""}</div>`;renderAll();
   }catch(err){$("impBox").innerHTML=`<div class="msg err">Import stopped: ${esc(err.message||"error")}. Some rows may already be saved.</div>`}}
 $("tplBtn").onclick=()=>{if(typeof XLSX==="undefined"){alert("The template needs an internet connection to load.");return}
-  const cols=["Date","Technician","Region","County","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Issue types","Initial Issue","Action Taken","Work start","Work end","Minutes spent","Move to Hub reasons","Hub destination","Technician description"];
+  const cols=["Date","Technician","County","Region","Station","BATTERY MANUFACTURER","BMS VERSION","Battery ID","Battery Status","Mapping Issue","Issue types","Initial Issue","Action Taken","Work start","Work end","Minutes spent","Move to Hub reasons","Hub destination","Technician description"];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([cols]),"Reports");
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["How to fill"],["One row per battery. Keep the column names in row 1."],["Battery ID: required, exactly 18 characters; use the complete ID."],["Date: for example 2026-12-08 14:30"],["Issue types and Move to Hub reasons: separate several with ; (semicolon)"],["Battery Status, Mapping Issue and Hub destination: use the same wording as the lists on the site"],["County: choose the correct county for each report."],["Any extra columns you add are kept under More details"],["Rows already in the tracker are skipped"]]),"Instructions");
   XLSX.writeFile(wb,"battery-tracker-template.xlsx")};

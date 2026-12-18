@@ -238,7 +238,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function currentThemeIsDark(){return document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}
 function applyTheme(theme=LS.get("bt_theme")){
   if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme;else delete document.documentElement.dataset.theme;
-  const label=currentThemeIsDark()?"☀️ Light mode":"🌙 Dark mode";
+  const label=currentThemeIsDark()?"🌙 Dark mode":"☀️ Light mode";
   $("themeToggle").textContent=label;$("menuThemeToggle").textContent=label;
 }
 function toggleTheme(){const next=currentThemeIsDark()?"light":"dark";LS.set("bt_theme",next);applyTheme(next)}

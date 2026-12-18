@@ -128,7 +128,7 @@ body:not(.isadmin) .adm{display:none!important}
 <div class="card"><h2><span class="n">2</span>Technician name <span class="req">*</span></h2><select id="tech" disabled></select></div>
 
 <div class="card"><div class="grid">
-<div><h2><span class="n">3</span>Station <span class="req">*</span></h2><select id="station" disabled></select></div>
+<div><h2><span class="n">3</span>Station <span class="req">*</span></h2><input type="text" id="station" required disabled autocomplete="off" placeholder="Type your station name"></div>
 <div><h2><span class="n">4</span>BATTERY MANUFACTURER <span class="req">*</span></h2><select id="oem"></select></div>
 <div><h2><span class="n">5</span>BMS VERSION</h2><input type="text" id="bms" placeholder="Optional"></div>
 <div><h2>Battery ID / serial <span class="req">*</span></h2><input type="text" id="bid" minlength="18" maxlength="18" required autocomplete="off" aria-describedby="bidHint" placeholder="Enter full 18-character ID"><p class="hint" id="bidHint">Required · exactly 18 characters</p></div>
@@ -545,27 +545,25 @@ function toggleTheme(){const next=currentThemeIsDark()?"light":"dark";LS.set("bt
 applyTheme();
 /* PASTE YOUR GOOGLE WEB APP URL BETWEEN THE QUOTES (see setup guide) */
 const API="https://script.google.com/macros/s/AKfycbwlEbkDJ_Pkf6lY0WX99dFj8crkii9yxzdrVt3b_Y1eJz1_JcDc1fXb4x9B98ZVjYsSkw/exec";
-let reports=[],files=[],USERS=[],REQS=[],TECH_BY_REGION={},STATIONS_BY_REGION={};
+let reports=[],files=[],USERS=[],REQS=[],TECH_BY_REGION={};
 
 function radios(el,name,list){$(el).innerHTML=list.map((v,i)=>`<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
 function checks(el,name,list){$(el).innerHTML=list.map(v=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
 const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
-const getLists=()=>({tech:TECH,region:REGION,oem:OEM,techByRegion:TECH_BY_REGION,stationsByRegion:STATIONS_BY_REGION,status:STATUS,mapping:MAPPING,itypes:ISSUES,actions:ACTIONS,hubr:HUBR,hubd:HUBD});
+const getLists=()=>({tech:TECH,region:REGION,oem:OEM,techByRegion:TECH_BY_REGION,status:STATUS,mapping:MAPPING,itypes:ISSUES,actions:ACTIONS,hubr:HUBR,hubd:HUBD});
 const DEF=JSON.parse(JSON.stringify(getLists()));
-function setLists(L){if(L.tech)TECH=L.tech;if(L.region)REGION=JSON.stringify(L.region)===JSON.stringify(LEGACY_FORM_REGIONS)?["Coast","Central","Kisumu","Nairobi","Machakos","Kitui"]:L.region;if(L.oem)OEM=L.oem;if(L.techByRegion&&typeof L.techByRegion==="object")TECH_BY_REGION=L.techByRegion;if(L.stationsByRegion&&typeof L.stationsByRegion==="object")STATIONS_BY_REGION=L.stationsByRegion;if(L.status)STATUS=L.status;if(L.mapping)MAPPING=L.mapping;if(L.itypes)ISSUES=L.itypes;if(L.actions)ACTIONS=L.actions;if(L.hubr)HUBR=L.hubr;if(L.hubd)HUBD=L.hubd}
+function setLists(L){if(L.tech)TECH=L.tech;if(L.region)REGION=JSON.stringify(L.region)===JSON.stringify(LEGACY_FORM_REGIONS)?["Coast","Central","Kisumu","Nairobi","Machakos","Kitui"]:L.region;if(L.oem)OEM=L.oem;if(L.techByRegion&&typeof L.techByRegion==="object")TECH_BY_REGION=L.techByRegion;if(L.status)STATUS=L.status;if(L.mapping)MAPPING=L.mapping;if(L.itypes)ISSUES=L.itypes;if(L.actions)ACTIONS=L.actions;if(L.hubr)HUBR=L.hubr;if(L.hubd)HUBD=L.hubd}
 try{const L=JSON.parse(LS.get("bt_lists")||"null");if(L)setLists(L)}catch(e){}
 const historicalFor=(region,key)=>[...new Set(reports.filter(r=>r.region===region&&r[key]).map(r=>r[key]))];
 const regionTechs=region=>Object.prototype.hasOwnProperty.call(TECH_BY_REGION,region)?(TECH_BY_REGION[region]||[]).filter(t=>TECH.includes(t)):historicalFor(region,"tech").filter(t=>TECH.includes(t));
-const regionStations=region=>Object.prototype.hasOwnProperty.call(STATIONS_BY_REGION,region)?(STATIONS_BY_REGION[region]||[]):historicalFor(region,"station");
 function fillSelect(el,placeholder,list,selected){$(el).innerHTML=`<option value="">${placeholder}</option>`+list.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$(el).value=list.includes(selected)?selected:""}
 const findRegion=value=>REGION.find(region=>region===String(value||"").trim())||REGION.find(region=>region.toLowerCase()===String(value||"").trim().toLowerCase())||"";
 function fillRegionSearch(selected){$("regionOptions").innerHTML=REGION.map(region=>`<option value="${esc(region)}">`).join("");$("region").value=findRegion(selected)}
 function updateRegionFields(){
-  const region=findRegion($("region").value),techs=regionTechs(region),stations=regionStations(region);
-  const tech=$("tech").value,station=$("station").value;
+  const region=findRegion($("region").value),techs=regionTechs(region);
+  const tech=$("tech").value;
   fillSelect("tech",region?"Choose technician…":"Select a region first",techs,tech);
-  fillSelect("station",region?"Choose station…":"Select a region first",stations,station);
-  $("tech").disabled=!region||!techs.length;$("station").disabled=!region||!stations.length;
+  $("tech").disabled=!region||!techs.length;$("station").disabled=!region;
 }
 const OEM_PREFIX={CBAK:["C7245"],GREENWAY:["D7245"],AMPACE:["A7246","A7245"],UNIQUE:["U7245"]};
 function updateBatteryIdHint(){
@@ -575,7 +573,7 @@ function updateBatteryIdHint(){
 }
 function renderForm(){
   const keep=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
-  const region=$("region").value,tech=$("tech").value,station=$("station").value,oem=$("oem").value;
+  const region=$("region").value,tech=$("tech").value,oem=$("oem").value;
   const sel={status:keep("status"),mapping:keep("mapping"),act:keep("act"),it:keep("it"),hr:keep("hr")};
   fillRegionSearch(region);fillSelect("county","Choose county…",COUNTIES,$("county").value);fillSelect("oem","Choose manufacturer…",OEM,oem);
   radios("status","status",STATUS);radios("mapping","mapping",MAPPING);checks("actions","act",ACTIONS);checks("itypes","it",ISSUES);checks("hubr","hr",HUBR);
@@ -585,8 +583,7 @@ function renderForm(){
     $("region").value=selected;previousRegion=selected;updateRegionFields()};
   $("oem").onchange=updateBatteryIdHint;updateBatteryIdHint();
   fillSelect("tech","Choose technician…",regionTechs(region),tech);
-  fillSelect("station","Choose station…",regionStations(region),station);
-  $("tech").disabled=!region||!regionTechs(region).length;$("station").disabled=!region||!regionStations(region).length;
+  $("tech").disabled=!region||!regionTechs(region).length;$("station").disabled=!findRegion(region);
   {const hv=$("hubd").value;$("hubd").innerHTML='<option value="">Choose destination…</option>'+HUBD.map(v=>`<option>${esc(v)}</option>`).join("");$("hubd").value=hv}
   for(const n in sel)sel[n].forEach(v=>{const e=[...document.querySelectorAll(`input[name=${n}]`)].find(x=>x.value===v);if(e)e.checked=true});
   if(!val("mapping")){const e=[...document.querySelectorAll("input[name=mapping]")].find(x=>x.value==="None");if(e)e.checked=true}
@@ -606,9 +603,6 @@ function renderOpts(){const L=getLists();
   $("regionImportFile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(file)await importRegions(file)};
   $("selectAllRegionTechs").onclick=()=>{REGION.forEach(region=>{TECH_BY_REGION[region]=TECH.slice()});changed()};
   $("optBox").querySelectorAll("[data-region-tech]").forEach(x=>x.onchange=()=>{const r=x.dataset.region;TECH_BY_REGION[r]=regionTechs(r).filter(t=>t!==x.value);if(x.checked)TECH_BY_REGION[r].push(x.value);changed()});
-  $("optBox").querySelectorAll("[data-station-add]").forEach(b=>b.onclick=()=>addStation(b.dataset.region));
-  $("optBox").querySelectorAll("[data-station-remove]").forEach(b=>b.onclick=()=>removeStation(b.dataset.region,+b.dataset.index));
-  $("optBox").querySelectorAll("[data-station-input]").forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")addStation(x.dataset.region)});
   bindUsers()}
 function renderRegionImport(){return `<p class="hint" style="margin-top:12px">Or import region names from an Excel or CSV file. Use a “Region” column, or put names in the first column. Existing names and duplicates are skipped.</p><div class="row2"><input type="file" id="regionImportFile" accept=".xlsx,.xls,.csv" class="hidden"><button class="btn s" id="regionImportBtn" type="button">⬆ Import Excel / CSV</button></div>`}
 async function importRegions(file){
@@ -629,10 +623,7 @@ async function importRegions(file){
     optMsg(`Added ${additions.length} region${additions.length===1?"":"s"}; existing names and duplicates were skipped. Saving…`);
   }catch(error){optMsg(`Could not import regions: ${error.message||"check the spreadsheet and try again."}`)}
 }
-function renderRegionOptions(){return `<div class="card"><h2>Technicians by region</h2><p class="hint">Select which technicians are available in each region.</p><button class="btn s" id="selectAllRegionTechs" type="button">Select all technicians for all regions</button>${REGION.map(r=>`<div class="lbl">${esc(r)}</div><div class="opts">${TECH.map(t=>`<label class="opt"><input type="checkbox" data-region-tech data-region="${esc(r)}" value="${esc(t)}" ${regionTechs(r).includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("")||'<span class="hint">Add technicians above first.</span>'}</div>`).join("")}</div>
-  <div class="card"><h2>Stations by region</h2><p class="hint">Add each station to its region. Technicians can only choose stations listed for the selected region.</p>${REGION.map(r=>`<div class="lbl">${esc(r)}</div><div class="files" style="margin:4px 0 8px">${regionStations(r).map((s,n)=>`<span class="f">${esc(s)} <button data-station-remove data-region="${esc(r)}" data-index="${n}" aria-label="Remove ${esc(s)}">×</button></span>`).join("")||'<span class="hint">No stations added yet.</span>'}</div><div class="row2"><input type="text" data-station-input data-region="${esc(r)}" placeholder="Add station to ${esc(r)}…"><button class="btn s" data-station-add data-region="${esc(r)}">Add</button></div>`).join("")}</div>`}
-function addStation(region){const input=[...$("optBox").querySelectorAll("[data-station-input]")].find(x=>x.dataset.region===region),v=input&&input.value.trim();if(!v)return;const stations=regionStations(region);if(stations.some(s=>s.toLowerCase()===v.toLowerCase())){optMsg("Station already in this region.");return}STATIONS_BY_REGION[region]=[...stations,v];changed()}
-function removeStation(region,index){const stations=regionStations(region);if(!stations[index])return;if(confirm("Remove “"+stations[index]+"” from "+region+"? Past reports keep it.")){STATIONS_BY_REGION[region]=stations.filter((_,i)=>i!==index);changed()}}
+function renderRegionOptions(){return `<div class="card"><h2>Technicians by region</h2><p class="hint">Select which technicians are available in each region.</p><button class="btn s" id="selectAllRegionTechs" type="button">Select all technicians for all regions</button>${REGION.map(r=>`<div class="lbl">${esc(r)}</div><div class="opts">${TECH.map(t=>`<label class="opt"><input type="checkbox" data-region-tech data-region="${esc(r)}" value="${esc(t)}" ${regionTechs(r).includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("")||'<span class="hint">Add technicians above first.</span>'}</div>`).join("")}</div>`}
 function addOpt(k){const a=getLists()[k],v=$("add_"+k).value.trim();if(!v)return;if(a.some(x=>x.toLowerCase()===v.toLowerCase())){optMsg("Already in the list.");return}a.push(v);changed()}
 function changed(){renderForm();renderOpts();renderAll();optMsg("Saving…");saving=true;clearTimeout(saveTm);saveTm=setTimeout(saveLists,500)}
 async function saveLists(){const L=getLists();LS.set("bt_lists",JSON.stringify(L));
@@ -685,7 +676,7 @@ const toB64=f=>new Promise((res,rej)=>{
  if(f.type.startsWith("image/")){const img=new Image,u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8).split(",")[1])};img.onerror=()=>rej(new Error("Could not read image"));img.src=u;return}
  const r=new FileReader;r.onload=()=>res(r.result.split(",")[1]);r.onerror=()=>rej(new Error("Could not read file"));r.readAsDataURL(f)});
 $("submit").onclick=async()=>{
-  const d={tech:$("tech").value,region:findRegion($("region").value),county:$("county").value,station:$("station").value,oem:$("oem").value,bms:$("bms").value.trim(),bid:$("bid").value.trim(),
+  const d={tech:$("tech").value,region:findRegion($("region").value),county:$("county").value,station:$("station").value.trim(),oem:$("oem").value,bms:$("bms").value.trim(),bid:$("bid").value.trim(),
     status:val("status"),mapping:val("mapping"),issue:$("issue").value.trim(),action:$("action").value.trim(),
     actions:[...document.querySelectorAll("input[name=act]:checked")].map(x=>x.value),itypes:[...document.querySelectorAll("input[name=it]:checked")].map(x=>x.value),hubr:val("status")==="Move to Hub"?[...document.querySelectorAll("input[name=hr]:checked")].map(x=>x.value):[],hubd:val("status")==="Move to Hub"?$("hubd").value:"",tdesc:$("tdesc").value.trim(),start:$("tStart").value,end:$("tEnd").value,mins:calcMins(),ts:Date.now()};
   const miss=[["tech","Technician name"],["region","Region"],["county","County"],["station","Station"],["oem","Battery manufacturer"],["bid","Battery ID"],["status","Battery status"] ].filter(([k])=>!d[k]);
@@ -693,7 +684,6 @@ $("submit").onclick=async()=>{
   const prefixes=OEM_PREFIX[d.oem.toUpperCase()];
   if(d.bid&&prefixes&&!prefixes.some(p=>d.bid.toUpperCase().startsWith(p))){$("result").innerHTML=`<div class="msg err">Battery ID for ${esc(d.oem)} must start with ${prefixes.join(" or ")}.</div>`;scrollTo({top:0,behavior:"smooth"});return}
   if(d.tech&&!regionTechs(d.region).includes(d.tech)){miss.push(["techRegion","Technician is not assigned to the selected region"])}
-  if(d.station&&!regionStations(d.region).includes(d.station)){miss.push(["stationRegion","Station is not available in the selected region"])}
   if(!d.action&&!d.actions.length)miss.push(["a","Action taken"]);
   if(!d.mins)miss.push(["t","Start and end time"]);
   if(!d.issue&&!d.itypes.length)miss.push(["i","Issue type or details"]);

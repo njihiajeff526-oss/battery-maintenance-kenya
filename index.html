@@ -123,7 +123,7 @@ body:not(.isadmin) .adm{display:none!important}
 <div id="result"></div>
 <div class="card"><h2>County <span class="req">*</span></h2><select id="county" required></select></div>
 
-<div class="card"><h2><span class="n">1</span>Region <span class="req">*</span></h2><select id="region"></select></div>
+<div class="card"><h2><span class="n">1</span>Region <span class="req">*</span></h2><input type="text" id="region" list="regionOptions" required autocomplete="off" aria-label="Search or choose a region" placeholder="Search or choose a region…"><datalist id="regionOptions"></datalist></div>
 
 <div class="card"><h2><span class="n">2</span>Technician name <span class="req">*</span></h2><select id="tech" disabled></select></div>
 
@@ -220,7 +220,307 @@ body:not(.isadmin) .adm{display:none!important}
 <script>
 let TECH=[];
 const LEG_R=["Coast","Nyanza-Kisumu","Central- Meru","Central- Kirinyaga","Nairobi"];
-let REGION=["Coast","Central","Kisumu","Nairobi","Machakos","Kitui"];
+const SEEDED_REGIONS=`Ahero
+Alendu
+Amukura
+Antubetwe
+Anyuongi
+Athi River
+Athiru Gaiti
+Awasi
+Awendo FOFO
+Baba Dogo
+Baharini
+BAKARANI
+Bakulei
+Bamba
+Bamburi Petrocity
+Baricho
+Bishan Plaza
+Bisil
+Boito
+Bombululu
+Bomet Town
+Bondeni
+Bondo
+Bondo 2
+Bonje
+Boro
+Bukandanyi
+Bukembe
+Bukura
+Bungoma
+Bungoma 2
+Bushiri
+Butali
+Changamwe
+Chavakali
+Chemuswa
+Chepkorio
+Chepterit
+Chianda
+Chiga
+Chimoi
+Chokaa
+Chuka
+Chwele
+Dagoretti Corner
+DANDORA (Phase 1)
+Dandora 2
+Dandora Kwa Maji FOFO
+Daraja Mbili
+Devki
+Dondi
+Donholm
+Eastleigh FOFO
+Ejinja
+Ekero
+Eldoret Annex
+Eldoret Eastleigh FOFO
+Elgons
+Embakasi
+Embakasi Village
+Eregi
+Eronge
+Eshisiru
+FEDHA
+Gachie
+Gakwegori
+Galleria
+Ganze
+Gatua
+Gatuanyaga
+Getare
+Getuya
+Gichugo
+GIGIRI (PETROCITY)
+Gikuni
+Gilgil Town
+Githiga
+GITHURAI - 45
+Githurai 45 2
+Githurai 45 FOFO
+Gitimbine
+Gongoni
+Got Kokech
+Got Rabuor
+GRANDPRI CBD ELDORET
+Graphite Warehouse
+Highpoint
+Holo
+Homa Bay FOFO
+Huruma FOFO
+Ikalaasa
+Ikonyero
+Imbo
+Industrial Area FOFO
+Ingoste
+Inyuu
+Isinya
+Iten Town
+Jogoo Rd (Oryx) 1
+Jomvu Petrocity
+Joska
+Josmat
+Juja
+Juja FOFO
+Kaani
+Kabaa
+Kabarnet
+Kabartegan
+Kabiyet
+Kabras
+Kabula
+Kadongo SS
+Kagio
+kahawa west FOFO
+Kaiboi
+Kainange
+Kajiado Catholic Parish
+KAKAMEGA 2
+Kakamega 3
+Kakoyi
+Kamakis
+Kambiti
+Kamkuywa
+Kamwangi
+Kanduyi
+Kangaru
+Kangema
+Kangemi FOFO
+Kangeta
+Kanyariri
+Kapkatet
+Kapsoit
+Kapsokwony
+Kapsoo
+Kaptimbor
+Karagita
+Karati
+Karen
+Kasarani FOFO
+Kasongo
+Katheka kai
+Kathivo
+Katko Warehouse
+Kawangware FOFO
+Kawangware Galana
+Kayole
+Kayole Junction
+KE-SS-0000084
+Kehancha
+Kendu Bay
+Kengeleni
+Kenol
+Kenol Machakos
+Kericho Brooke
+Kericho CBD
+Keroka
+Kerugoya
+Kesogon
+Kesses
+Khayega
+Kiambu Town FOFO
+Kiangwaci
+Kianjai
+Kianyaga
+Kibera
+Kiburu
+Kiirua
+Kijabe
+Kijeuri
+Kilala
+KILIFI
+KILIFI 2
+Kilimani - Shujaa Mall
+Kimaeti
+Kimbimbi
+Kimbo
+Kimicha
+Kimilili
+Kiminini FOFO
+Kimumu (Iten Rd)
+Kimwanga
+Kinyui
+Kipkaren
+Kiserian FOFO
+Kiserian Mars
+Kisumu (CBD)
+Kitengela 2
+Kitengela FOFO
+Kitui Town FOFO
+Kitui Town Slota
+Kituneni
+Kiuru 87
+Kivutini
+Kivwe
+KK Meru
+Kombani
+Kombewa
+Kondele FOFO
+Koriema
+Kutus
+kwale town
+Kyalavo
+Kyua
+Laare
+Labuiywo
+Langas
+Lela
+Lemook
+Lessos
+LIKONI SHELLY BEACH
+Lincos
+Litein
+Lower Kabete
+Luanda
+Lucky Summer
+Lucky Summer Mega
+Lukolis
+Lumakanda
+lunga lunga road FOFO
+Lwandeti
+Machakos Town
+Mago
+Maili Kumi
+Maili Tatu
+Majengo Vihiga
+Makunga
+Makutano Bungoma
+Makutano Embu
+Makuyu
+Malaba CBD
+Malakisi
+Malava
+Malindi 1
+MALINDI 2
+Malindi Kwa Chocha
+Malindi Maweni
+Mamba FOFO
+Mamboleo
+Manyatta
+Maragua 1
+MARIAKANI
+Marurui
+Masii
+Mateka
+Matete
+Matunda
+Maua
+Mavoko
+Mawlem
+Mayanja
+Mbale
+Mbaraki
+Mbita FOFO
+Mboroti
+Meena Collections
+MEENA KAKAMEGA
+Membley
+Meru Town
+Meru town mega
+Meru Town Mega
+Migori Town
+Mikindani FOFO
+Milalani
+Miseleni
+Mishomoroni
+Misikhu
+Mitaboni
+Miu
+Mlolongo
+Mogonga
+Molo
+Mombasa Warehouse
+Mosoriot
+Mowlem FOFO
+MTWAPA 1
+MTWAPA PETROCITY
+Mucharage
+Mugundoi
+Mukukuni
+Mulot
+Mulwanda
+Mumbi
+Mundika
+Muraru
+Murhanda
+Muriri
+Murumba
+Musasa
+Musikoma
+Muthetheni
+Mutomo
+Mutumbu
+Mwabungo
+Mwala
+Mwala Junction
+Mwanzo
+Mwea
+Mwea Ngurubani
+MWEMBE - KISII`.split("\n");
+let REGION=["Coast","Central","Kisumu","Nairobi","Machakos","Kitui",...SEEDED_REGIONS];
+const REGION_SEED_KEY="bt_region_seed_v1";
 const COUNTIES=["Mombasa","Kwale","Kilifi","Tana River","Lamu","Taita-Taveta","Garissa","Wajir","Mandera","Marsabit","Isiolo","Meru","Tharaka-Nithi","Embu","Kitui","Machakos","Makueni","Nyandarua","Nyeri","Kirinyaga","Murang'a","Kiambu","Turkana","West Pokot","Samburu","Trans Nzoia","Uasin Gishu","Elgeyo-Marakwet","Nandi","Baringo","Laikipia","Nakuru","Narok","Kajiado","Kericho","Bomet","Kakamega","Vihiga","Bungoma","Busia","Siaya","Kisumu","Homa Bay","Migori","Kisii","Nyamira","Nairobi"];
 const LEGACY_FORM_REGIONS=["Coast","Nyanza-Kisumu","Central- Meru","Central- Kirinyaga","Nairobi"];
 let OEM=["CBAK","GREENWAY","AMPACE","UNIQUE"];
@@ -258,8 +558,10 @@ const historicalFor=(region,key)=>[...new Set(reports.filter(r=>r.region===regio
 const regionTechs=region=>Object.prototype.hasOwnProperty.call(TECH_BY_REGION,region)?(TECH_BY_REGION[region]||[]).filter(t=>TECH.includes(t)):historicalFor(region,"tech").filter(t=>TECH.includes(t));
 const regionStations=region=>Object.prototype.hasOwnProperty.call(STATIONS_BY_REGION,region)?(STATIONS_BY_REGION[region]||[]):historicalFor(region,"station");
 function fillSelect(el,placeholder,list,selected){$(el).innerHTML=`<option value="">${placeholder}</option>`+list.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$(el).value=list.includes(selected)?selected:""}
+const findRegion=value=>REGION.find(region=>region===String(value||"").trim())||REGION.find(region=>region.toLowerCase()===String(value||"").trim().toLowerCase())||"";
+function fillRegionSearch(selected){$("regionOptions").innerHTML=REGION.map(region=>`<option value="${esc(region)}">`).join("");$("region").value=findRegion(selected)}
 function updateRegionFields(){
-  const region=$("region").value,techs=regionTechs(region),stations=regionStations(region);
+  const region=findRegion($("region").value),techs=regionTechs(region),stations=regionStations(region);
   const tech=$("tech").value,station=$("station").value;
   fillSelect("tech",region?"Choose technician…":"Select a region first",techs,tech);
   fillSelect("station",region?"Choose station…":"Select a region first",stations,station);
@@ -275,9 +577,12 @@ function renderForm(){
   const keep=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
   const region=$("region").value,tech=$("tech").value,station=$("station").value,oem=$("oem").value;
   const sel={status:keep("status"),mapping:keep("mapping"),act:keep("act"),it:keep("it"),hr:keep("hr")};
-  fillSelect("region","Choose region…",REGION,region);fillSelect("county","Choose county…",COUNTIES,$("county").value);fillSelect("oem","Choose manufacturer…",OEM,oem);
+  fillRegionSearch(region);fillSelect("county","Choose county…",COUNTIES,$("county").value);fillSelect("oem","Choose manufacturer…",OEM,oem);
   radios("status","status",STATUS);radios("mapping","mapping",MAPPING);checks("actions","act",ACTIONS);checks("itypes","it",ISSUES);checks("hubr","hr",HUBR);
-  $("region").onchange=()=>{fillSelect("tech","Choose technician…",regionTechs($("region").value),"");fillSelect("station","Choose station…",regionStations($("region").value),"");updateRegionFields()};
+  let previousRegion=findRegion(region);
+  $("region").oninput=()=>{const selected=findRegion($("region").value);if(!selected){$("tech").value="";$("station").value="";$("tech").disabled=true;$("station").disabled=true;return}
+    if(selected!==previousRegion){$("tech").value="";$("station").value=""}
+    $("region").value=selected;previousRegion=selected;updateRegionFields()};
   $("oem").onchange=updateBatteryIdHint;updateBatteryIdHint();
   fillSelect("tech","Choose technician…",regionTechs(region),tech);
   fillSelect("station","Choose station…",regionStations(region),station);
@@ -293,15 +598,36 @@ const LKEYS=[["tech","Technicians"],["region","Regions"],["oem","Battery manufac
 let saveTm=0,saving=false;
 const optMsg=t=>{const e=$("optMsg");if(e)e.textContent=t};
 function renderOpts(){const L=getLists();
-  $("optBox").innerHTML='<div class="msg inf">Add or remove choices here. The form updates for everyone. <b id="optMsg"></b></div>'+LKEYS.map(([k,t])=>`<div class="card"><h2>${t}</h2><div class="files" style="margin:0 0 10px">${L[k].map((v,i)=>`<span class="f">${esc(v)} <button data-k="${k}" data-i="${i}" aria-label="Remove">×</button></span>`).join("")}</div><div class="row2"><input type="text" id="add_${k}" placeholder="Add new…"><button class="btn s" data-add="${k}">Add</button></div></div>`).join("")+renderRegionOptions()+usersCard();
+  $("optBox").innerHTML='<div class="msg inf">Add or remove choices here. The form updates for everyone. <b id="optMsg"></b></div>'+LKEYS.map(([k,t])=>`<div class="card"><h2>${t}</h2><div class="files" style="margin:0 0 10px">${L[k].map((v,i)=>`<span class="f">${esc(v)} <button data-k="${k}" data-i="${i}" aria-label="Remove">×</button></span>`).join("")}</div><div class="row2"><input type="text" id="add_${k}" placeholder="Add new…"><button class="btn s" data-add="${k}">Add</button></div>${k==="region"?renderRegionImport():""}</div>`).join("")+renderRegionOptions()+usersCard();
   $("optBox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const a=getLists()[b.dataset.k];if(confirm("Remove “"+a[+b.dataset.i]+"”? Past reports keep it.")){a.splice(+b.dataset.i,1);changed()}});
   $("optBox").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addOpt(b.dataset.add));
   LKEYS.forEach(([k])=>$("add_"+k).onkeydown=e=>{if(e.key==="Enter")addOpt(k)});
+  $("regionImportBtn").onclick=()=>$("regionImportFile").click();
+  $("regionImportFile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(file)await importRegions(file)};
   $("optBox").querySelectorAll("[data-region-tech]").forEach(x=>x.onchange=()=>{const r=x.dataset.region;TECH_BY_REGION[r]=regionTechs(r).filter(t=>t!==x.value);if(x.checked)TECH_BY_REGION[r].push(x.value);changed()});
   $("optBox").querySelectorAll("[data-station-add]").forEach(b=>b.onclick=()=>addStation(b.dataset.region));
   $("optBox").querySelectorAll("[data-station-remove]").forEach(b=>b.onclick=()=>removeStation(b.dataset.region,+b.dataset.index));
   $("optBox").querySelectorAll("[data-station-input]").forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")addStation(x.dataset.region)});
   bindUsers()}
+function renderRegionImport(){return `<p class="hint" style="margin-top:12px">Or import region names from an Excel or CSV file. Use a “Region” column, or put names in the first column. Existing names and duplicates are skipped.</p><div class="row2"><input type="file" id="regionImportFile" accept=".xlsx,.xls,.csv" class="hidden"><button class="btn s" id="regionImportBtn" type="button">⬆ Import Excel / CSV</button></div>`}
+async function importRegions(file){
+  if(typeof XLSX==="undefined"){optMsg("Excel import is unavailable because the spreadsheet reader did not load.");return}
+  try{
+    const workbook=XLSX.read(await file.arrayBuffer(),{type:"array"}),sheet=workbook.Sheets[workbook.SheetNames[0]];
+    if(!sheet)throw new Error("The spreadsheet has no worksheets.");
+    const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",raw:false});
+    if(!rows.length)throw new Error("The first worksheet is empty.");
+    const headerColumn=rows[0].findIndex(value=>/^regions?(?:\s+name)?$/i.test(String(value).trim()));
+    const column=headerColumn>=0?headerColumn:rows.find(row=>row.some(value=>String(value).trim()))?.findIndex(value=>String(value).trim())??-1;
+    if(column<0)throw new Error("No region names were found.");
+    const names=rows.slice(headerColumn>=0?1:0).map(row=>String(row[column]??"").trim()).filter(Boolean);
+    const known=new Set(REGION.map(region=>region.toLowerCase())),additions=[];
+    for(const name of names){const key=name.toLowerCase();if(known.has(key))continue;known.add(key);additions.push(name)}
+    if(!additions.length){optMsg("No new regions found; all entries were blank or already listed.");return}
+    REGION.push(...additions);changed();
+    optMsg(`Added ${additions.length} region${additions.length===1?"":"s"}; existing names and duplicates were skipped. Saving…`);
+  }catch(error){optMsg(`Could not import regions: ${error.message||"check the spreadsheet and try again."}`)}
+}
 function renderRegionOptions(){return `<div class="card"><h2>Technicians by region</h2><p class="hint">Select which technicians are available in each region.</p>${REGION.map(r=>`<div class="lbl">${esc(r)}</div><div class="opts">${TECH.map(t=>`<label class="opt"><input type="checkbox" data-region-tech data-region="${esc(r)}" value="${esc(t)}" ${regionTechs(r).includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("")||'<span class="hint">Add technicians above first.</span>'}</div>`).join("")}</div>
   <div class="card"><h2>Stations by region</h2><p class="hint">Add each station to its region. Technicians can only choose stations listed for the selected region.</p>${REGION.map(r=>`<div class="lbl">${esc(r)}</div><div class="files" style="margin:4px 0 8px">${regionStations(r).map((s,n)=>`<span class="f">${esc(s)} <button data-station-remove data-region="${esc(r)}" data-index="${n}" aria-label="Remove ${esc(s)}">×</button></span>`).join("")||'<span class="hint">No stations added yet.</span>'}</div><div class="row2"><input type="text" data-station-input data-region="${esc(r)}" placeholder="Add station to ${esc(r)}…"><button class="btn s" data-station-add data-region="${esc(r)}">Add</button></div>`).join("")}</div>`}
 function addStation(region){const input=[...$("optBox").querySelectorAll("[data-station-input]")].find(x=>x.dataset.region===region),v=input&&input.value.trim();if(!v)return;const stations=regionStations(region);if(stations.some(s=>s.toLowerCase()===v.toLowerCase())){optMsg("Station already in this region.");return}STATIONS_BY_REGION[region]=[...stations,v];changed()}
@@ -358,7 +684,7 @@ const toB64=f=>new Promise((res,rej)=>{
  if(f.type.startsWith("image/")){const img=new Image,u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8).split(",")[1])};img.onerror=()=>rej(new Error("Could not read image"));img.src=u;return}
  const r=new FileReader;r.onload=()=>res(r.result.split(",")[1]);r.onerror=()=>rej(new Error("Could not read file"));r.readAsDataURL(f)});
 $("submit").onclick=async()=>{
-  const d={tech:$("tech").value,region:$("region").value,county:$("county").value,station:$("station").value,oem:$("oem").value,bms:$("bms").value.trim(),bid:$("bid").value.trim(),
+  const d={tech:$("tech").value,region:findRegion($("region").value),county:$("county").value,station:$("station").value,oem:$("oem").value,bms:$("bms").value.trim(),bid:$("bid").value.trim(),
     status:val("status"),mapping:val("mapping"),issue:$("issue").value.trim(),action:$("action").value.trim(),
     actions:[...document.querySelectorAll("input[name=act]:checked")].map(x=>x.value),itypes:[...document.querySelectorAll("input[name=it]:checked")].map(x=>x.value),hubr:val("status")==="Move to Hub"?[...document.querySelectorAll("input[name=hr]:checked")].map(x=>x.value):[],hubd:val("status")==="Move to Hub"?$("hubd").value:"",tdesc:$("tdesc").value.trim(),start:$("tStart").value,end:$("tEnd").value,mins:calcMins(),ts:Date.now()};
   const miss=[["tech","Technician name"],["region","Region"],["county","County"],["station","Station"],["oem","Battery manufacturer"],["bid","Battery ID"],["status","Battery status"] ].filter(([k])=>!d[k]);
@@ -607,7 +933,14 @@ function bindUsers(){const b=$("optBox");
 function load(){try{reports=JSON.parse(LS.get("bt_local")||"[]")}catch(e){reports=[]}renderAll()}
 let initializedLists=false;
 async function pull(){try{const j=await api({action:"pull"});if(!j.ok)throw 0;reports=j.reports;$("notice").innerHTML="";let listsChanged=false;
-  if(j.lists&&!saving){const before=JSON.stringify(getLists());setLists({...DEF,...j.lists});listsChanged=before!==JSON.stringify(getLists());if(listsChanged)LS.set("bt_lists",JSON.stringify(getLists()))}
+  if(j.lists&&!saving){const before=JSON.stringify(getLists());setLists({...DEF,...j.lists});listsChanged=before!==JSON.stringify(getLists());if(listsChanged)LS.set("bt_lists",JSON.stringify(getLists()))
+    if(ME&&ME.role==="admin"&&LS.get(REGION_SEED_KEY)!=="1"){
+      const known=new Set(REGION.map(region=>region.toLowerCase())),missing=SEEDED_REGIONS.filter(region=>!known.has(region.toLowerCase()));
+      if(missing.length){REGION.push(...missing);saving=true;let saved;try{saved=await api({action:"saveLists",lists:getLists()})}catch(error){saved={ok:false,error:error.message||"check your connection."}}finally{saving=false}if(!saved.ok){note("Could not publish the new regions: "+(saved.error||"please try again."),"err")}else LS.set(REGION_SEED_KEY,"1")}
+      else LS.set(REGION_SEED_KEY,"1")
+    }else if(ME&&ME.role!=="admin"&&LS.get(REGION_SEED_KEY)!=="1"){
+      const known=new Set(REGION.map(region=>region.toLowerCase()));REGION.push(...SEEDED_REGIONS.filter(region=>!known.has(region.toLowerCase())))
+    }}
   renderForm();if(listsChanged||!initializedLists){renderOpts();initializedLists=true}renderAll()}
   catch(e){if(TOKEN)note("Could not load shared reports. Check your connection.","err")}}
 (()=>{

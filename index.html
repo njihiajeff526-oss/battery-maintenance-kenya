@@ -83,6 +83,7 @@ body:not(.isadmin) .adm{display:none!important}
 .history-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
 .history-stat{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .history-stat b{display:block;color:var(--pri)}
+.copilot-msg{white-space:pre-wrap}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -111,6 +112,7 @@ body:not(.isadmin) .adm{display:none!important}
 <button class="tab on" data-t="form">New report</button>
 <button class="tab" data-t="list">Reports <span id="cnt"></span></button>
 <button class="tab" data-t="ov">Overview</button>
+<button class="tab" data-t="ai">AI Copilot</button>
 <button class="tab adm" data-t="opt">Options</button>
 </div>
 
@@ -201,6 +203,15 @@ body:not(.isadmin) .adm{display:none!important}
 <div class="card"><h2>Previous tracker: by region</h2><div id="oReg"></div></div>
 <div class="card"><h2>Previous tracker: by battery status</h2><div id="oStat"></div></div>
 <p class="hint">The “previous tracker” figures are carried over from the original Microsoft Forms tracker (1,910 responses over 33 days).</p>
+</section>
+
+<section id="p-ai" class="hidden">
+<div class="card"><h2>🤖 Battery Tracker Copilot</h2><p class="hint">Ask about using the site or general lithium-ion battery concepts. It does not receive report records. Questions are sent to Google Gemini; avoid sharing private information, battery IDs, credentials, or report text.</p>
+<div id="copilotMessages" aria-live="polite"><div class="msg inf">I can explain site features, battery terminology, and safe general troubleshooting. For a specific battery’s history, use Reports → Battery activity history.</div></div>
+<label class="hint" for="copilotQuestion">Your question</label><textarea id="copilotQuestion" maxlength="1600" placeholder="How do I review a battery’s repair history?"></textarea>
+<p class="hint" style="margin-top:6px">Possible site-option improvements are emailed to the administrator for approval. The Copilot never changes site settings or code without approval.</p>
+<button class="btn" id="copilotAsk" type="button">Ask Copilot</button>
+</div>
 </section>
 </main>
 </div>
@@ -303,9 +314,33 @@ async function saveLists(){const L=getLists();LS.set("bt_lists",JSON.stringify(L
   saving=false}
 renderForm();renderOpts();
 
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["form","list","ov","opt"].forEach(t=>$("p-"+t).classList.toggle("hidden",t!==b.dataset.t));if(location.hash!=="#"+b.dataset.t)try{history.replaceState(null,"","#"+b.dataset.t)}catch(e){}});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));["form","list","ov","ai","opt"].forEach(t=>$("p-"+t).classList.toggle("hidden",t!==b.dataset.t));if(location.hash!=="#"+b.dataset.t)try{history.replaceState(null,"","#"+b.dataset.t)}catch(e){}});
 
 function note(t,c){$("notice").innerHTML=`<div class="msg ${c}">${t}</div>`}
+function copilotMessage(role,text){
+  const item=document.createElement("div");item.className=`msg ${role==="user"?"inf":"ok"} copilot-msg`;item.textContent=text;$("copilotMessages").appendChild(item);item.scrollIntoView({block:"nearest",behavior:"smooth"})
+}
+function sanitizeCopilotQuestion(question){
+  return question.trim().slice(0,1600)
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,"[email redacted]")
+    .replace(/\b[A-Z0-9]{18}\b/gi,"[battery ID redacted]")
+    .replace(/\b(?:\+?254|0)(?:7|1)\d{8}\b/g,"[phone number redacted]")
+    .replace(/\b(password|passcode|api[_\s-]*key|secret|token)\b(["']?\s*[:=]\s*["']?)[^\s,"'}]+/gi,"$1: [redacted]");
+}
+async function askCopilot(){
+  const raw=$("copilotQuestion").value.trim();if(!raw)return;
+  const question=sanitizeCopilotQuestion(raw);copilotMessage("user",raw);$("copilotQuestion").value="";
+  const button=$("copilotAsk");button.disabled=true;button.textContent="Thinking…";
+  try{
+    const result=await api({action:"copilot",question});
+    if(!result.ok)throw new Error(result.error||"Copilot request failed.");
+    copilotMessage("assistant",result.answer||"I couldn't form a useful answer. Please rephrase your question.");
+    if(result.proposalSent)copilotMessage("assistant","I found a possible site-option gap. I emailed an approval request to the administrator; nothing changes unless you approve it.");
+  }catch(err){copilotMessage("assistant",`Copilot is unavailable: ${err.message||"check the Apps Script AI setup and try again."}`)}
+  button.disabled=false;button.textContent="Ask Copilot";
+}
+$("copilotAsk").onclick=askCopilot;
+$("copilotQuestion").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();askCopilot()}};
 
 /* uploads */
 function renderFiles(){$("files").innerHTML=files.map((f,i)=>`<span class="f">${esc(f.name)} <button data-i="${i}" aria-label="Remove">×</button></span>`).join("");
@@ -577,7 +612,7 @@ async function pull(){try{const j=await api({action:"pull"});if(!j.ok)throw 0;re
 (()=>{
   const t=location.hash.slice(1),go=x=>{const b=document.querySelector(`[data-t=${x}]`);if(b)b.click()};
   if(!API.startsWith("http")){showLogin("🔒 Locked: this site is not connected to its Google backend yet, so nobody can sign in. Paste your Web app URL into the file (the line that says PASTE_YOUR_WEB_APP_URL_HERE) and open it again.");["loginBtn","signupBtn"].forEach(i=>$(i).disabled=true);return}
-  if(TOKEN&&ME){startApp();if(["list","ov"].includes(t)||(t==="opt"&&ME.role==="admin"))go(t)}else showLogin();
+  if(TOKEN&&ME){startApp();if(["list","ov","ai"].includes(t)||(t==="opt"&&ME.role==="admin"))go(t)}else showLogin();
 })();
 </script>
 </body>
